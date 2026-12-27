@@ -175,7 +175,7 @@ class EdgeDetectionMixin:
             pcolor (tuple[int, int, int], optional): 抽出した線分の| 色 (B, G, R)。
 
         Returns:
-            LineDetectionResult: 線分が| されたカラー画像（`image`, `kind='color'`）と
+            LineDetectionResult: 線分が描画されたカラー画像（`image`, `kind='color'`）と
                 線分座標 `(x1, y1, x2, y2)` の配列（`lines`、未検出時は `None`）。
 
         Note:
@@ -227,7 +227,7 @@ class EdgeDetectionMixin:
             pcolor (tuple[int, int, int], optional): 抽出した線分の| 色 (B, G, R)。
 
         Returns:
-            LineDetectionResult: 線分が| されたカラー画像（`image`, `kind='color'`）と
+            LineDetectionResult: 線分が描画されたカラー画像（`image`, `kind='color'`）と
                 float 型の線分座標 `(x1, y1, x2, y2)` 配列（`lines`）。
 
         Raises:
@@ -290,7 +290,7 @@ class EdgeDetectionMixin:
             pcolor (tuple[int, int, int], optional): 抽出した線分の| 色 (B, G, R)。
 
         Returns:
-            LineDetectionResult: 線分が| されたカラー画像（`image`, `kind='color'`）と
+            LineDetectionResult: 線分が描画されたカラー画像（`image`, `kind='color'`）と
                 線分座標 `(x1, y1, x2, y2)` 配列（`lines`）。
 
         Note:
