@@ -1,0 +1,14 @@
+kind = "空間フィルタ"
+name = "3-3Sobel垂直"
+description = "3x3 Sobel 垂直"
+multiplier = 1.0
+divisor = 1.0
+offset = 128.0
+
+[kernel]
+dtype = "float64"
+data = [
+    [-1.0, -2.0, -1.0],
+    [ 0.0,  0.0,  0.0],
+    [ 1.0,  2.0,  1.0],
+]

@@ -1,0 +1,14 @@
+kind = "空間フィルタ"
+name = "3x3 アンシャープ1"
+description = "3x3 アンシャープ k=1"
+multiplier = 1.0
+divisor = 9.0
+offset = 0.0
+
+[kernel]
+dtype = "float64"
+data = [
+    [-1.0, -1.0, -1.0],
+    [-1.0, 17.0, -1.0],
+    [-1.0, -1.0, -1.0],
+]

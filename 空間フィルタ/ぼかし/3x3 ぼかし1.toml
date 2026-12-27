@@ -1,0 +1,14 @@
+kind = "空間フィルタ"
+name = "3-3ぼかし1"
+description = "3x3 ぼかし"
+multiplier = 1.0
+divisor = 4.0
+offset = 0.0
+
+[kernel]
+dtype = "float64"
+data = [
+    [0.0, 1.0, 0.0],
+    [1.0, 0.0, 1.0],
+    [0.0, 1.0, 0.0],
+]

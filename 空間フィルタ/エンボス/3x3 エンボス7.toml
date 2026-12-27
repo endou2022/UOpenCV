@@ -1,0 +1,14 @@
+kind = "空間フィルタ"
+name = "3x3 エンボス"
+description = "des"
+multiplier = 1.0
+divisor = 1.0
+offset = 128.0
+
+[kernel]
+dtype = "float64"
+data = [
+    [0.0, 0.0, -1.0],
+    [0.0, 0.0,  0.0],
+    [1.0, 0.0,  0.0],
+]

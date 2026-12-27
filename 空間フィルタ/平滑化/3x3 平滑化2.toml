@@ -1,0 +1,14 @@
+kind = "空間フィルタ"
+name = "3-3平滑化2"
+description = "3x3 平滑化"
+multiplier = 1.0
+divisor = 11.0
+offset = 0.0
+
+[kernel]
+dtype = "float64"
+data = [
+    [1.0, 1.0, 1.0],
+    [1.0, 3.0, 1.0],
+    [1.0, 1.0, 1.0],
+]

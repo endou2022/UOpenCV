@@ -1,0 +1,14 @@
+kind = "空間フィルタ"
+name = "3x3 エッジ抽出－水平2"
+description = "3x3 エッジ抽出－水平"
+multiplier = 1.0
+divisor = 1.0
+offset = 0.0
+
+[kernel]
+dtype = "float64"
+data = [
+    [0.0, -1.0, 0.0],
+    [0.0,  0.0, 0.0],
+    [0.0,  1.0, 0.0],
+]
