@@ -1,0 +1,694 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>データクラス（設定・処理結果） &mdash; UOpenCV 2.0.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c8adcb1d"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=4755f45a"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="prev" title="UOpenCV クラス" href="uopencv.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            UOpenCV
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">API リファレンス</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="uopencv.html">UOpenCV クラス</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">データクラス（設定・処理結果）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">設定データ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.LookupTableData"><code class="docutils literal notranslate"><span class="pre">LookupTableData</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LookupTableData.lut"><code class="docutils literal notranslate"><span class="pre">LookupTableData.lut</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LookupTableData.name"><code class="docutils literal notranslate"><span class="pre">LookupTableData.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LookupTableData.description"><code class="docutils literal notranslate"><span class="pre">LookupTableData.description</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.Filter2DData"><code class="docutils literal notranslate"><span class="pre">Filter2DData</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.Filter2DData.multiplier"><code class="docutils literal notranslate"><span class="pre">Filter2DData.multiplier</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.Filter2DData.divisor"><code class="docutils literal notranslate"><span class="pre">Filter2DData.divisor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.Filter2DData.kernel"><code class="docutils literal notranslate"><span class="pre">Filter2DData.kernel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.Filter2DData.offset"><code class="docutils literal notranslate"><span class="pre">Filter2DData.offset</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.Filter2DData.name"><code class="docutils literal notranslate"><span class="pre">Filter2DData.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.Filter2DData.description"><code class="docutils literal notranslate"><span class="pre">Filter2DData.description</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">統計・計測結果</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.ChannelStats"><code class="docutils literal notranslate"><span class="pre">ChannelStats</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ChannelStats.mean"><code class="docutils literal notranslate"><span class="pre">ChannelStats.mean</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ChannelStats.std"><code class="docutils literal notranslate"><span class="pre">ChannelStats.std</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ChannelStats.median"><code class="docutils literal notranslate"><span class="pre">ChannelStats.median</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ChannelStats.max"><code class="docutils literal notranslate"><span class="pre">ChannelStats.max</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ChannelStats.min"><code class="docutils literal notranslate"><span class="pre">ChannelStats.min</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.LineDataResult"><code class="docutils literal notranslate"><span class="pre">LineDataResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LineDataResult.x_axis"><code class="docutils literal notranslate"><span class="pre">LineDataResult.x_axis</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LineDataResult.y_axis"><code class="docutils literal notranslate"><span class="pre">LineDataResult.y_axis</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LineDataResult.value_b"><code class="docutils literal notranslate"><span class="pre">LineDataResult.value_b</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LineDataResult.stat_b"><code class="docutils literal notranslate"><span class="pre">LineDataResult.stat_b</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LineDataResult.value_g"><code class="docutils literal notranslate"><span class="pre">LineDataResult.value_g</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LineDataResult.stat_g"><code class="docutils literal notranslate"><span class="pre">LineDataResult.stat_g</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LineDataResult.value_r"><code class="docutils literal notranslate"><span class="pre">LineDataResult.value_r</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LineDataResult.stat_r"><code class="docutils literal notranslate"><span class="pre">LineDataResult.stat_r</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.HistogramResult"><code class="docutils literal notranslate"><span class="pre">HistogramResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.HistogramResult.hist_b"><code class="docutils literal notranslate"><span class="pre">HistogramResult.hist_b</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.HistogramResult.stat_b"><code class="docutils literal notranslate"><span class="pre">HistogramResult.stat_b</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.HistogramResult.hist_g"><code class="docutils literal notranslate"><span class="pre">HistogramResult.hist_g</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.HistogramResult.stat_g"><code class="docutils literal notranslate"><span class="pre">HistogramResult.stat_g</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.HistogramResult.hist_r"><code class="docutils literal notranslate"><span class="pre">HistogramResult.hist_r</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.HistogramResult.stat_r"><code class="docutils literal notranslate"><span class="pre">HistogramResult.stat_r</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.ProjectionResult"><code class="docutils literal notranslate"><span class="pre">ProjectionResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ProjectionResult.axis"><code class="docutils literal notranslate"><span class="pre">ProjectionResult.axis</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ProjectionResult.coords"><code class="docutils literal notranslate"><span class="pre">ProjectionResult.coords</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ProjectionResult.values_b"><code class="docutils literal notranslate"><span class="pre">ProjectionResult.values_b</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ProjectionResult.stat_b"><code class="docutils literal notranslate"><span class="pre">ProjectionResult.stat_b</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ProjectionResult.values_g"><code class="docutils literal notranslate"><span class="pre">ProjectionResult.values_g</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ProjectionResult.stat_g"><code class="docutils literal notranslate"><span class="pre">ProjectionResult.stat_g</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ProjectionResult.values_r"><code class="docutils literal notranslate"><span class="pre">ProjectionResult.values_r</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ProjectionResult.stat_r"><code class="docutils literal notranslate"><span class="pre">ProjectionResult.stat_r</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">検出・ラベリング・2 値化結果</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.HoughCirclesResult"><code class="docutils literal notranslate"><span class="pre">HoughCirclesResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.HoughCirclesResult.image"><code class="docutils literal notranslate"><span class="pre">HoughCirclesResult.image</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.HoughCirclesResult.circles"><code class="docutils literal notranslate"><span class="pre">HoughCirclesResult.circles</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.LineDetectionResult"><code class="docutils literal notranslate"><span class="pre">LineDetectionResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LineDetectionResult.image"><code class="docutils literal notranslate"><span class="pre">LineDetectionResult.image</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LineDetectionResult.lines"><code class="docutils literal notranslate"><span class="pre">LineDetectionResult.lines</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.HoughLinesDetectionResult"><code class="docutils literal notranslate"><span class="pre">HoughLinesDetectionResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.HoughLinesDetectionResult.image"><code class="docutils literal notranslate"><span class="pre">HoughLinesDetectionResult.image</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.HoughLinesDetectionResult.lines"><code class="docutils literal notranslate"><span class="pre">HoughLinesDetectionResult.lines</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.ContoursResult"><code class="docutils literal notranslate"><span class="pre">ContoursResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ContoursResult.image"><code class="docutils literal notranslate"><span class="pre">ContoursResult.image</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ContoursResult.contours"><code class="docutils literal notranslate"><span class="pre">ContoursResult.contours</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ContoursResult.select_contours"><code class="docutils literal notranslate"><span class="pre">ContoursResult.select_contours</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ContoursResult.hierarchy"><code class="docutils literal notranslate"><span class="pre">ContoursResult.hierarchy</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.LabelingResult"><code class="docutils literal notranslate"><span class="pre">LabelingResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LabelingResult.image"><code class="docutils literal notranslate"><span class="pre">LabelingResult.image</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LabelingResult.num"><code class="docutils literal notranslate"><span class="pre">LabelingResult.num</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LabelingResult.labels"><code class="docutils literal notranslate"><span class="pre">LabelingResult.labels</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LabelingResult.selected_stats"><code class="docutils literal notranslate"><span class="pre">LabelingResult.selected_stats</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.LabelingResult.selected_centroids"><code class="docutils literal notranslate"><span class="pre">LabelingResult.selected_centroids</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.ThresholdResult"><code class="docutils literal notranslate"><span class="pre">ThresholdResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ThresholdResult.image"><code class="docutils literal notranslate"><span class="pre">ThresholdResult.image</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uopencv.ThresholdResult.threshold_value"><code class="docutils literal notranslate"><span class="pre">ThresholdResult.threshold_value</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">UOpenCV</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">データクラス（設定・処理結果）</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/types.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>データクラス（設定・処理結果）<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>設定ファイル（TOML）読み込み結果および、計測・検出・ラベリング・2 値化メソッドが返すイミュータブルな <code class="docutils literal notranslate"><span class="pre">&#64;dataclass</span></code> 一覧です。</p>
+<section id="id2">
+<h2>設定データ<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="uopencv.LookupTableData">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uopencv.</span></span><span class="sig-name descname"><span class="pre">LookupTableData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lut</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uopencv/types.html#LookupTableData"><span class="viewcode-link"><span class="pre">[ソース]</span></span></a><a class="headerlink" href="#uopencv.LookupTableData" title="Link to this definition"></a></dt>
+<dd><p>ベースクラス: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>ルックアップテーブル TOML ファイルの読み込み結果。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lut</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+<li><p><strong>description</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LookupTableData.lut">
+<span class="sig-name descname"><span class="pre">lut</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#uopencv.LookupTableData.lut" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LookupTableData.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#uopencv.LookupTableData.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LookupTableData.description">
+<span class="sig-name descname"><span class="pre">description</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#uopencv.LookupTableData.description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="uopencv.Filter2DData">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uopencv.</span></span><span class="sig-name descname"><span class="pre">Filter2DData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multiplier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">divisor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uopencv/types.html#Filter2DData"><span class="viewcode-link"><span class="pre">[ソース]</span></span></a><a class="headerlink" href="#uopencv.Filter2DData" title="Link to this definition"></a></dt>
+<dd><p>ベースクラス: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>空間フィルタ TOML ファイルの読み込み結果。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>multiplier</strong> (<em>float</em>)</p></li>
+<li><p><strong>divisor</strong> (<em>float</em>)</p></li>
+<li><p><strong>kernel</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>offset</strong> (<em>float</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+<li><p><strong>description</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.Filter2DData.multiplier">
+<span class="sig-name descname"><span class="pre">multiplier</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#uopencv.Filter2DData.multiplier" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.Filter2DData.divisor">
+<span class="sig-name descname"><span class="pre">divisor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#uopencv.Filter2DData.divisor" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.Filter2DData.kernel">
+<span class="sig-name descname"><span class="pre">kernel</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#uopencv.Filter2DData.kernel" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.Filter2DData.offset">
+<span class="sig-name descname"><span class="pre">offset</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#uopencv.Filter2DData.offset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.Filter2DData.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#uopencv.Filter2DData.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.Filter2DData.description">
+<span class="sig-name descname"><span class="pre">description</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#uopencv.Filter2DData.description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="id3">
+<h2>統計・計測結果<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="uopencv.ChannelStats">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uopencv.</span></span><span class="sig-name descname"><span class="pre">ChannelStats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">std</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">median</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uopencv/types.html#ChannelStats"><span class="viewcode-link"><span class="pre">[ソース]</span></span></a><a class="headerlink" href="#uopencv.ChannelStats" title="Link to this definition"></a></dt>
+<dd><p>ベースクラス: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>単一チャンネルの基本統計量。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mean</strong> (<em>float</em>)</p></li>
+<li><p><strong>std</strong> (<em>float</em>)</p></li>
+<li><p><strong>median</strong> (<em>float</em>)</p></li>
+<li><p><strong>max</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>min</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ChannelStats.mean">
+<span class="sig-name descname"><span class="pre">mean</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#uopencv.ChannelStats.mean" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ChannelStats.std">
+<span class="sig-name descname"><span class="pre">std</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#uopencv.ChannelStats.std" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ChannelStats.median">
+<span class="sig-name descname"><span class="pre">median</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#uopencv.ChannelStats.median" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ChannelStats.max">
+<span class="sig-name descname"><span class="pre">max</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.ChannelStats.max" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ChannelStats.min">
+<span class="sig-name descname"><span class="pre">min</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.ChannelStats.min" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="uopencv.LineDataResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uopencv.</span></span><span class="sig-name descname"><span class="pre">LineDataResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x_axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stat_b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_g</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stat_g</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stat_r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uopencv/types.html#LineDataResult"><span class="viewcode-link"><span class="pre">[ソース]</span></span></a><a class="headerlink" href="#uopencv.LineDataResult" title="Link to this definition"></a></dt>
+<dd><p>ベースクラス: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>get_line_data() の計測結果。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x_axis</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>y_axis</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>value_b</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>stat_b</strong> (<a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><em>ChannelStats</em></a>)</p></li>
+<li><p><strong>value_g</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>stat_g</strong> (<a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><em>ChannelStats</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>value_r</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>stat_r</strong> (<a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><em>ChannelStats</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LineDataResult.x_axis">
+<span class="sig-name descname"><span class="pre">x_axis</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#uopencv.LineDataResult.x_axis" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LineDataResult.y_axis">
+<span class="sig-name descname"><span class="pre">y_axis</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#uopencv.LineDataResult.y_axis" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LineDataResult.value_b">
+<span class="sig-name descname"><span class="pre">value_b</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#uopencv.LineDataResult.value_b" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LineDataResult.stat_b">
+<span class="sig-name descname"><span class="pre">stat_b</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><span class="pre">ChannelStats</span></a></span><a class="headerlink" href="#uopencv.LineDataResult.stat_b" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LineDataResult.value_g">
+<span class="sig-name descname"><span class="pre">value_g</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.LineDataResult.value_g" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LineDataResult.stat_g">
+<span class="sig-name descname"><span class="pre">stat_g</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><span class="pre">ChannelStats</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.LineDataResult.stat_g" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LineDataResult.value_r">
+<span class="sig-name descname"><span class="pre">value_r</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.LineDataResult.value_r" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LineDataResult.stat_r">
+<span class="sig-name descname"><span class="pre">stat_r</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><span class="pre">ChannelStats</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.LineDataResult.stat_r" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="uopencv.HistogramResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uopencv.</span></span><span class="sig-name descname"><span class="pre">HistogramResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hist_b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stat_b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hist_g</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stat_g</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hist_r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stat_r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uopencv/types.html#HistogramResult"><span class="viewcode-link"><span class="pre">[ソース]</span></span></a><a class="headerlink" href="#uopencv.HistogramResult" title="Link to this definition"></a></dt>
+<dd><p>ベースクラス: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>calcHist() の計測結果。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>hist_b</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>stat_b</strong> (<a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><em>ChannelStats</em></a>)</p></li>
+<li><p><strong>hist_g</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>stat_g</strong> (<a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><em>ChannelStats</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>hist_r</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>stat_r</strong> (<a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><em>ChannelStats</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.HistogramResult.hist_b">
+<span class="sig-name descname"><span class="pre">hist_b</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#uopencv.HistogramResult.hist_b" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.HistogramResult.stat_b">
+<span class="sig-name descname"><span class="pre">stat_b</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><span class="pre">ChannelStats</span></a></span><a class="headerlink" href="#uopencv.HistogramResult.stat_b" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.HistogramResult.hist_g">
+<span class="sig-name descname"><span class="pre">hist_g</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.HistogramResult.hist_g" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.HistogramResult.stat_g">
+<span class="sig-name descname"><span class="pre">stat_g</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><span class="pre">ChannelStats</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.HistogramResult.stat_g" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.HistogramResult.hist_r">
+<span class="sig-name descname"><span class="pre">hist_r</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.HistogramResult.hist_r" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.HistogramResult.stat_r">
+<span class="sig-name descname"><span class="pre">stat_r</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><span class="pre">ChannelStats</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.HistogramResult.stat_r" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="uopencv.ProjectionResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uopencv.</span></span><span class="sig-name descname"><span class="pre">ProjectionResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coords</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values_b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stat_b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values_g</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stat_g</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values_r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stat_r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uopencv/types.html#ProjectionResult"><span class="viewcode-link"><span class="pre">[ソース]</span></span></a><a class="headerlink" href="#uopencv.ProjectionResult" title="Link to this definition"></a></dt>
+<dd><p>ベースクラス: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>projection_distribution_h() / projection_distribution_v() の計測結果。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>axis</strong> (<em>Literal</em><em>[</em><em>'h'</em><em>, </em><em>'v'</em><em>]</em>)</p></li>
+<li><p><strong>coords</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>values_b</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>stat_b</strong> (<a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><em>ChannelStats</em></a>)</p></li>
+<li><p><strong>values_g</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>stat_g</strong> (<a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><em>ChannelStats</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>values_r</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>stat_r</strong> (<a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><em>ChannelStats</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ProjectionResult.axis">
+<span class="sig-name descname"><span class="pre">axis</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'h'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'v'</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#uopencv.ProjectionResult.axis" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ProjectionResult.coords">
+<span class="sig-name descname"><span class="pre">coords</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#uopencv.ProjectionResult.coords" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ProjectionResult.values_b">
+<span class="sig-name descname"><span class="pre">values_b</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#uopencv.ProjectionResult.values_b" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ProjectionResult.stat_b">
+<span class="sig-name descname"><span class="pre">stat_b</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><span class="pre">ChannelStats</span></a></span><a class="headerlink" href="#uopencv.ProjectionResult.stat_b" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ProjectionResult.values_g">
+<span class="sig-name descname"><span class="pre">values_g</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.ProjectionResult.values_g" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ProjectionResult.stat_g">
+<span class="sig-name descname"><span class="pre">stat_g</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><span class="pre">ChannelStats</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.ProjectionResult.stat_g" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ProjectionResult.values_r">
+<span class="sig-name descname"><span class="pre">values_r</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.ProjectionResult.values_r" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ProjectionResult.stat_r">
+<span class="sig-name descname"><span class="pre">stat_r</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#uopencv.ChannelStats" title="uopencv.types.ChannelStats"><span class="pre">ChannelStats</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.ProjectionResult.stat_r" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="id4">
+<h2>検出・ラベリング・2 値化結果<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="uopencv.HoughCirclesResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uopencv.</span></span><span class="sig-name descname"><span class="pre">HoughCirclesResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">circles</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uopencv/types.html#HoughCirclesResult"><span class="viewcode-link"><span class="pre">[ソース]</span></span></a><a class="headerlink" href="#uopencv.HoughCirclesResult" title="Link to this definition"></a></dt>
+<dd><p>ベースクラス: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>HoughCircles() の検出結果。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>image</strong> (<a class="reference internal" href="uopencv.html#uopencv.UOpenCV" title="uopencv.UOpenCV"><em>UOpenCV</em></a>)</p></li>
+<li><p><strong>circles</strong> (<em>np.ndarray</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.HoughCirclesResult.image">
+<span class="sig-name descname"><span class="pre">image</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="uopencv.html#uopencv.UOpenCV" title="uopencv.UOpenCV"><span class="pre">UOpenCV</span></a></span><a class="headerlink" href="#uopencv.HoughCirclesResult.image" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.HoughCirclesResult.circles">
+<span class="sig-name descname"><span class="pre">circles</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.HoughCirclesResult.circles" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="uopencv.LineDetectionResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uopencv.</span></span><span class="sig-name descname"><span class="pre">LineDetectionResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lines</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uopencv/types.html#LineDetectionResult"><span class="viewcode-link"><span class="pre">[ソース]</span></span></a><a class="headerlink" href="#uopencv.LineDetectionResult" title="Link to this definition"></a></dt>
+<dd><p>ベースクラス: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>線分検出メソッドの共通検出結果（<cite>(x1, y1, x2, y2)</cite> 形式）。</p>
+<p>対象: HoughLinesP, FastLineDetector, LineSegmentDetector</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>image</strong> (<a class="reference internal" href="uopencv.html#uopencv.UOpenCV" title="uopencv.UOpenCV"><em>UOpenCV</em></a>)</p></li>
+<li><p><strong>lines</strong> (<em>np.ndarray</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LineDetectionResult.image">
+<span class="sig-name descname"><span class="pre">image</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="uopencv.html#uopencv.UOpenCV" title="uopencv.UOpenCV"><span class="pre">UOpenCV</span></a></span><a class="headerlink" href="#uopencv.LineDetectionResult.image" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LineDetectionResult.lines">
+<span class="sig-name descname"><span class="pre">lines</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.LineDetectionResult.lines" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="uopencv.HoughLinesDetectionResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uopencv.</span></span><span class="sig-name descname"><span class="pre">HoughLinesDetectionResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lines</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uopencv/types.html#HoughLinesDetectionResult"><span class="viewcode-link"><span class="pre">[ソース]</span></span></a><a class="headerlink" href="#uopencv.HoughLinesDetectionResult" title="Link to this definition"></a></dt>
+<dd><p>ベースクラス: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>HoughLines() の直線検出結果（<cite>(rho, theta)</cite> 極座標形式）。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>image</strong> (<a class="reference internal" href="uopencv.html#uopencv.UOpenCV" title="uopencv.UOpenCV"><em>UOpenCV</em></a>)</p></li>
+<li><p><strong>lines</strong> (<em>np.ndarray</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.HoughLinesDetectionResult.image">
+<span class="sig-name descname"><span class="pre">image</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="uopencv.html#uopencv.UOpenCV" title="uopencv.UOpenCV"><span class="pre">UOpenCV</span></a></span><a class="headerlink" href="#uopencv.HoughLinesDetectionResult.image" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.HoughLinesDetectionResult.lines">
+<span class="sig-name descname"><span class="pre">lines</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.HoughLinesDetectionResult.lines" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="uopencv.ContoursResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uopencv.</span></span><span class="sig-name descname"><span class="pre">ContoursResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">contours</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">select_contours</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hierarchy</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uopencv/types.html#ContoursResult"><span class="viewcode-link"><span class="pre">[ソース]</span></span></a><a class="headerlink" href="#uopencv.ContoursResult" title="Link to this definition"></a></dt>
+<dd><p>ベースクラス: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>findContours() の検出結果。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>image</strong> (<a class="reference internal" href="uopencv.html#uopencv.UOpenCV" title="uopencv.UOpenCV"><em>UOpenCV</em></a>)</p></li>
+<li><p><strong>contours</strong> (<em>tuple</em><em>[</em><em>np.ndarray</em><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>select_contours</strong> (<em>list</em><em>[</em><em>np.ndarray</em><em>]</em>)</p></li>
+<li><p><strong>hierarchy</strong> (<em>np.ndarray</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ContoursResult.image">
+<span class="sig-name descname"><span class="pre">image</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="uopencv.html#uopencv.UOpenCV" title="uopencv.UOpenCV"><span class="pre">UOpenCV</span></a></span><a class="headerlink" href="#uopencv.ContoursResult.image" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ContoursResult.contours">
+<span class="sig-name descname"><span class="pre">contours</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">np.ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#uopencv.ContoursResult.contours" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ContoursResult.select_contours">
+<span class="sig-name descname"><span class="pre">select_contours</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">np.ndarray</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#uopencv.ContoursResult.select_contours" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ContoursResult.hierarchy">
+<span class="sig-name descname"><span class="pre">hierarchy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.ContoursResult.hierarchy" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="uopencv.LabelingResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uopencv.</span></span><span class="sig-name descname"><span class="pre">LabelingResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selected_stats</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selected_centroids</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uopencv/types.html#LabelingResult"><span class="viewcode-link"><span class="pre">[ソース]</span></span></a><a class="headerlink" href="#uopencv.LabelingResult" title="Link to this definition"></a></dt>
+<dd><p>ベースクラス: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>labeling_paint() / labeling_overlay() のラベリング結果。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>image</strong> (<a class="reference internal" href="uopencv.html#uopencv.UOpenCV" title="uopencv.UOpenCV"><em>UOpenCV</em></a>)</p></li>
+<li><p><strong>num</strong> (<em>int</em>)</p></li>
+<li><p><strong>labels</strong> (<em>np.ndarray</em>)</p></li>
+<li><p><strong>selected_stats</strong> (<em>np.ndarray</em>)</p></li>
+<li><p><strong>selected_centroids</strong> (<em>np.ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LabelingResult.image">
+<span class="sig-name descname"><span class="pre">image</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="uopencv.html#uopencv.UOpenCV" title="uopencv.UOpenCV"><span class="pre">UOpenCV</span></a></span><a class="headerlink" href="#uopencv.LabelingResult.image" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LabelingResult.num">
+<span class="sig-name descname"><span class="pre">num</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#uopencv.LabelingResult.num" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LabelingResult.labels">
+<span class="sig-name descname"><span class="pre">labels</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span></span><a class="headerlink" href="#uopencv.LabelingResult.labels" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LabelingResult.selected_stats">
+<span class="sig-name descname"><span class="pre">selected_stats</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span></span><a class="headerlink" href="#uopencv.LabelingResult.selected_stats" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.LabelingResult.selected_centroids">
+<span class="sig-name descname"><span class="pre">selected_centroids</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">np.ndarray</span></span><a class="headerlink" href="#uopencv.LabelingResult.selected_centroids" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="uopencv.ThresholdResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uopencv.</span></span><span class="sig-name descname"><span class="pre">ThresholdResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold_value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uopencv/types.html#ThresholdResult"><span class="viewcode-link"><span class="pre">[ソース]</span></span></a><a class="headerlink" href="#uopencv.ThresholdResult" title="Link to this definition"></a></dt>
+<dd><p>ベースクラス: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>threshold() の 2 値化結果。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>image</strong> (<a class="reference internal" href="uopencv.html#uopencv.UOpenCV" title="uopencv.UOpenCV"><em>UOpenCV</em></a>)</p></li>
+<li><p><strong>threshold_value</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ThresholdResult.image">
+<span class="sig-name descname"><span class="pre">image</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="uopencv.html#uopencv.UOpenCV" title="uopencv.UOpenCV"><span class="pre">UOpenCV</span></a></span><a class="headerlink" href="#uopencv.ThresholdResult.image" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="uopencv.ThresholdResult.threshold_value">
+<span class="sig-name descname"><span class="pre">threshold_value</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#uopencv.ThresholdResult.threshold_value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="uopencv.html" class="btn btn-neutral float-left" title="UOpenCV クラス" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, Y.ENDOU.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

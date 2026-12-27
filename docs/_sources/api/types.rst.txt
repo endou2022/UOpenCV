@@ -1,0 +1,49 @@
+データクラス（設定・処理結果）
+==============================
+
+設定ファイル（TOML）読み込み結果および、計測・検出・ラベリング・2 値化メソッドが返すイミュータブルな ``@dataclass`` 一覧です。
+
+設定データ
+----------
+
+.. autoclass:: uopencv.LookupTableData
+   :members:
+
+.. autoclass:: uopencv.Filter2DData
+   :members:
+
+統計・計測結果
+--------------
+
+.. autoclass:: uopencv.ChannelStats
+   :members:
+
+.. autoclass:: uopencv.LineDataResult
+   :members:
+
+.. autoclass:: uopencv.HistogramResult
+   :members:
+
+.. autoclass:: uopencv.ProjectionResult
+   :members:
+
+検出・ラベリング・2 値化結果
+----------------------------
+
+.. autoclass:: uopencv.HoughCirclesResult
+   :members:
+
+.. autoclass:: uopencv.LineDetectionResult
+   :members:
+
+.. autoclass:: uopencv.HoughLinesDetectionResult
+   :members:
+
+.. autoclass:: uopencv.ContoursResult
+   :members:
+
+.. autoclass:: uopencv.LabelingResult
+   :members:
+
+.. autoclass:: uopencv.ThresholdResult
+   :members:

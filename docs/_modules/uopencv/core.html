@@ -1,0 +1,541 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>uopencv.core &mdash; UOpenCV 2.0.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c8adcb1d"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            UOpenCV
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">API リファレンス</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/uopencv.html">UOpenCV クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/types.html">データクラス（設定・処理結果）</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">UOpenCV</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">モジュールコード</a></li>
+      <li class="breadcrumb-item active">uopencv.core</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>uopencv.core のソースコード</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""UOpenCV 本体クラス。"""</span>
+
+<span class="c1"># 画像処理用ビットマップクラス</span>
+<span class="c1"># (C)Copyright 2022-2026 Y.Endou All rights reserved</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._validators</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ensure_odd</span><span class="p">,</span>
+    <span class="n">require_fft</span><span class="p">,</span>
+    <span class="n">require_kind</span><span class="p">,</span>
+    <span class="n">require_loaded</span><span class="p">,</span>
+    <span class="n">require_positive_int</span><span class="p">,</span>
+    <span class="n">require_same_size</span><span class="p">,</span>
+    <span class="n">resolve_roi</span><span class="p">,</span>
+    <span class="n">validate_lut</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.arithmetic</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArithmeticMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.binary</span><span class="w"> </span><span class="kn">import</span> <span class="n">BinaryMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.edge</span><span class="w"> </span><span class="kn">import</span> <span class="n">EdgeDetectionMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.effects</span><span class="w"> </span><span class="kn">import</span> <span class="n">EffectsMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.filter</span><span class="w"> </span><span class="kn">import</span> <span class="n">FilterMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.histogram</span><span class="w"> </span><span class="kn">import</span> <span class="n">HistogramMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.io</span><span class="w"> </span><span class="kn">import</span> <span class="n">IOMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.morphology</span><span class="w"> </span><span class="kn">import</span> <span class="n">MorphologyMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.pixel</span><span class="w"> </span><span class="kn">import</span> <span class="n">PixelAnalysisMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.shading</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShadingMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">_BINARY_OPS</span><span class="p">,</span> <span class="n">_COLOR_CHANNELS</span><span class="p">,</span> <span class="n">_TOML_DTYPE_MAP</span><span class="p">,</span> <span class="n">ChannelStats</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">__version__</span> <span class="o">=</span> <span class="n">version</span><span class="p">(</span><span class="s2">"uopencv"</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">PackageNotFoundError</span><span class="p">:</span>
+    <span class="n">__version__</span> <span class="o">=</span> <span class="s2">"2.0.0"</span>
+
+
+<div class="viewcode-block" id="UOpenCV">
+<a class="viewcode-back" href="../../api/uopencv.html#uopencv.UOpenCV">[ドキュメント]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UOpenCV</span><span class="p">(</span>
+    <span class="n">IOMixin</span><span class="p">,</span>
+    <span class="n">PixelAnalysisMixin</span><span class="p">,</span>
+    <span class="n">TransformMixin</span><span class="p">,</span>
+    <span class="n">ShadingMixin</span><span class="p">,</span>
+    <span class="n">HistogramMixin</span><span class="p">,</span>
+    <span class="n">FilterMixin</span><span class="p">,</span>
+    <span class="n">MorphologyMixin</span><span class="p">,</span>
+    <span class="n">EdgeDetectionMixin</span><span class="p">,</span>
+    <span class="n">EffectsMixin</span><span class="p">,</span>
+    <span class="n">BinaryMixin</span><span class="p">,</span>
+    <span class="n">ArithmeticMixin</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""OpenCV (opencv-contrib-python) をラップした画像処理クラス。"""</span>
+
+    <span class="c1"># クラス変数の定義</span>
+    <span class="n">__soft_name__</span> <span class="o">=</span> <span class="s2">"UOpenCV"</span>
+    <span class="n">__version__</span> <span class="o">=</span> <span class="n">__version__</span>
+    <span class="n">__description__</span> <span class="o">=</span> <span class="s2">"opencv-contrib-pythonのラッパークラス"</span>
+    <span class="n">__copyright__</span> <span class="o">=</span> <span class="s2">"(C)Copyright 2004-2026 Y.Endou All rights reserved"</span>
+
+    <span class="c1"># 共有定数テーブル（後方互換のためクラス属性としても公開）</span>
+    <span class="n">_COLOR_CHANNELS</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]]</span> <span class="o">=</span> <span class="n">_COLOR_CHANNELS</span>
+    <span class="n">_BINARY_OPS</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]]]</span> <span class="o">=</span> <span class="n">_BINARY_OPS</span>
+    <span class="n">_TOML_DTYPE_MAP</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">generic</span><span class="p">]]]</span> <span class="o">=</span> <span class="n">_TOML_DTYPE_MAP</span>
+
+<div class="viewcode-block" id="UOpenCV.__init__">
+<a class="viewcode-back" href="../../api/uopencv.html#uopencv.UOpenCV.__init__">[ドキュメント]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""コンストラクタ。</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            filename (str, optional): 読み込む画像ファイル名。指定した場合は `imread()` を実行します。</span>
+<span class="sd">        """</span>
+        <span class="c1"># (疑似)プロテクテッド変数=外部からアクセスできてしまう</span>
+        <span class="c1"># プログラムからはプロパティーで参照する</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># opencvの画像データ</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>  <span class="c1"># 画像名</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"no_data"</span>  <span class="c1"># 画像種別 enum('no_data','color','gray','binary','fft',...)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_log</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># 処理履歴</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_fft_complex</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># FFT 変換済み複素数データ</span>
+        <span class="k">if</span> <span class="n">filename</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""デバッグ用の文字列表現を返す。</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            str: 画像名・種別・形状を含む文字列表現。</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"UOpenCV(name=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="si">!r}</span><span class="s2">, kind=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_kind</span><span class="si">!r}</span><span class="s2">, shape=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="si">!r}</span><span class="s2">)"</span>
+
+    <span class="c1"># プロパティー</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">bitmap</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""OpenCV の画像データ配列を返す。"""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""画像名を返す。"""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">kind</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""画像種別（`'no_data'`, `'color'`, `'gray'`, `'binary'`, `'fft'` など）を返す。"""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">shape</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""画像データの形状 (`shape`) を返す。未読み込みの場合は `None`。"""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="o">.</span><span class="n">shape</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">width</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""画像の幅（ピクセル数）を返す。未読み込みの場合は `0`。"""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">height</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""画像の高さ（ピクセル数）を返す。未読み込みの場合は `0`。"""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ndim</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""画像データ配列の次元数を返す。未読み込みの場合は `0`。"""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="o">.</span><span class="n">ndim</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""これまでの処理履歴リストを返す。"""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_log</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">channel</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""画像のチャンネル数を返す。未読み込みの場合は `0`。"""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>  <span class="c1"># 3次元配列の第3要素数（色空間によりチャンネル数以外の場合あり）</span>
+
+    <span class="c1"># 内部バリデーション・ヘルパー</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_require_loaded</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""画像が読み込まれていることを検証する。"""</span>
+        <span class="n">require_loaded</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_require_kind</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">kinds</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""画像が読み込み済みで、指定された種別のいずれかであることを検証する。</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            *kinds (str): 許可する画像種別。</span>
+<span class="sd">            message (str | None, optional): 検証失敗時のエラーメッセージ。</span>
+<span class="sd">        """</span>
+        <span class="n">require_kind</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span><span class="p">,</span> <span class="o">*</span><span class="n">kinds</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="n">message</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_require_fft</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""画像が FFT 変換済みであり、複素数データを保持していることを検証する。"""</span>
+        <span class="n">require_fft</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fft_complex</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_require_same_size</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">other</span><span class="p">:</span> <span class="n">UOpenCV</span><span class="p">,</span>
+        <span class="n">check_channels</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"比較対象画像"</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""自身と対象画像が同じサイズであることを検証する。</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            other (UOpenCV): 比較対象の画像オブジェクト。</span>
+<span class="sd">            check_channels (bool, optional): チャンネル数の一致も検証する場合は `True`。</span>
+<span class="sd">            label (str, optional): エラーメッセージに使用する比較対象画像のラベル。</span>
+<span class="sd">        """</span>
+        <span class="n">other_bitmap</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">other</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">other</span><span class="o">.</span><span class="n">_bitmap</span>
+        <span class="n">require_same_size</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="p">,</span> <span class="n">other_bitmap</span><span class="p">,</span> <span class="n">check_channels</span><span class="o">=</span><span class="n">check_channels</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_derived_kind</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""派生画像に引き継ぐ画像種別を返す。</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            str: `_kind` が `'fft'` の場合は `'gray'`、それ以外は現在の `_kind`。</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="s2">"gray"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span> <span class="o">==</span> <span class="s2">"fft"</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_derive</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">bitmap</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">log_entry</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UOpenCV</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""現在の画像情報を引き継ぎ、処理履歴を追記した派生画像を生成する。</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            bitmap (numpy.ndarray): 新しい画像データ配列。</span>
+<span class="sd">            log_entry (str): 処理履歴に追加する文字列。</span>
+<span class="sd">            kind (str | None, optional): 派生画像の種別。`None` の場合は `_derived_kind()` を使用します。</span>
+<span class="sd">            name (str | None, optional): 派生画像の名前。`None` の場合は現在の `_name` を引き継ぎます。</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            UOpenCV: 生成された派生画像オブジェクト。</span>
+<span class="sd">        """</span>
+        <span class="n">derived</span> <span class="o">=</span> <span class="n">UOpenCV</span><span class="p">()</span>
+        <span class="n">derived</span><span class="o">.</span><span class="n">_bitmap</span> <span class="o">=</span> <span class="n">bitmap</span>
+        <span class="n">derived</span><span class="o">.</span><span class="n">_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span>
+        <span class="n">derived</span><span class="o">.</span><span class="n">_kind</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_derived_kind</span><span class="p">()</span> <span class="k">if</span> <span class="n">kind</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">kind</span>
+        <span class="n">derived</span><span class="o">.</span><span class="n">_log</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_log</span><span class="p">,</span> <span class="n">log_entry</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">derived</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_apply_to_luminance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""輝度チャンネルに対して処理関数を適用する。</span>
+
+<span class="sd">        カラー画像の場合は YUV 色空間に変換して Y チャンネルのみに `func` を適用し、</span>
+<span class="sd">        BGR に戻します。それ以外の場合は画像全体に直接適用します。</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            func (Callable[[numpy.ndarray], numpy.ndarray]): 1 チャンネル配列を受け取り変換結果を返す関数。</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            numpy.ndarray: 処理後の画像データ配列。</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span> <span class="o">==</span> <span class="s2">"color"</span><span class="p">:</span>
+            <span class="n">yuv</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">cvtColor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">COLOR_BGR2YUV</span><span class="p">)</span>
+            <span class="n">y</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">yuv</span><span class="p">)</span>
+            <span class="n">y_processed</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">cv2</span><span class="o">.</span><span class="n">cvtColor</span><span class="p">(</span><span class="n">cv2</span><span class="o">.</span><span class="n">merge</span><span class="p">((</span><span class="n">y_processed</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)),</span> <span class="n">cv2</span><span class="o">.</span><span class="n">COLOR_YUV2BGR</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_to_gray_array</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">copy</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""画像データをグレースケール配列として取得する。</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            copy (bool, optional): すでに 1 チャンネル画像の場合に配列をコピーするかどうか。</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            numpy.ndarray: グレースケールの画像データ配列。</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span> <span class="o">==</span> <span class="s2">"color"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">cv2</span><span class="o">.</span><span class="n">cvtColor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">COLOR_BGR2GRAY</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span> <span class="k">if</span> <span class="n">copy</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_to_bgr_array</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">copy</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""画像データを BGR 配列として取得する。</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            copy (bool, optional): すでにカラー画像の場合に配列をコピーするかどうか。</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            numpy.ndarray: 3 チャンネル (BGR) の画像データ配列。</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span> <span class="o">==</span> <span class="s2">"color"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span> <span class="k">if</span> <span class="n">copy</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span>
+        <span class="k">return</span> <span class="n">cv2</span><span class="o">.</span><span class="n">cvtColor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">COLOR_GRAY2BGR</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_apply_bgr_filter</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+        <span class="n">preserve_binary</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""BGR 入力を必要とするフィルタ関数を現在の画像種別に合わせて適用する。</span>
+
+<span class="sd">        カラー画像以外の場合は一時的に BGR へ変換してから `func` を適用し、</span>
+<span class="sd">        戻り値が 3 チャンネルであればグレースケールへ戻します。</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            func (Callable[[numpy.ndarray], numpy.ndarray]): BGR 画像配列を処理する関数。</span>
+<span class="sd">            preserve_binary (bool, optional): `True` かつ 2 値画像の場合に結果を再 2 値化するかどうか。</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            numpy.ndarray: フィルタ適用後の画像データ配列。</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span> <span class="o">==</span> <span class="s2">"color"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="p">)</span>
+        <span class="n">bgr</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">cvtColor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">COLOR_GRAY2BGR</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="n">bgr</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">cvtColor</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">COLOR_BGR2GRAY</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">preserve_binary</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span> <span class="o">==</span> <span class="s2">"binary"</span><span class="p">:</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">threshold</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">THRESH_BINARY</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_ensure_odd</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">min_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">max_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"ksize"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""値を奇数に正規化し、指定範囲内であることを検証する。</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            value (int): 検証・補正する整数値。</span>
+<span class="sd">            min_value (int, optional): 最小値。</span>
+<span class="sd">            max_value (int | None, optional): 最大値。`None` の場合は上限なし。</span>
+<span class="sd">            name (str, optional): エラーメッセージに使用する引数名。</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            int: 範囲内の奇数。</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">ensure_odd</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">min_value</span><span class="o">=</span><span class="n">min_value</span><span class="p">,</span> <span class="n">max_value</span><span class="o">=</span><span class="n">max_value</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_compute_stats</span><span class="p">(</span><span class="n">arr</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">include_minmax</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ChannelStats</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""配列の基本統計量（平均・標準偏差・中央値、任意で最大・最小）を計算する。</span>
+
+<span class="sd">        空配列の場合はすべて `float('nan')` の `ChannelStats` を返します。</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            arr (numpy.ndarray): 統計量を計算する配列。</span>
+<span class="sd">            include_minmax (bool, optional): 最大値・最小値を結果に含めるかどうか。</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ChannelStats: 計算された統計量オブジェクト。</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">arr</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">nan</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">include_minmax</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">ChannelStats</span><span class="p">(</span><span class="n">mean</span><span class="o">=</span><span class="n">nan</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="n">nan</span><span class="p">,</span> <span class="n">median</span><span class="o">=</span><span class="n">nan</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="n">nan</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="n">nan</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">ChannelStats</span><span class="p">(</span><span class="n">mean</span><span class="o">=</span><span class="n">nan</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="n">nan</span><span class="p">,</span> <span class="n">median</span><span class="o">=</span><span class="n">nan</span><span class="p">)</span>
+        <span class="n">mean</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">arr</span><span class="p">))</span>
+        <span class="n">std</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">arr</span><span class="p">))</span>
+        <span class="n">median</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">arr</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">include_minmax</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ChannelStats</span><span class="p">(</span><span class="n">mean</span><span class="o">=</span><span class="n">mean</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="n">std</span><span class="p">,</span> <span class="n">median</span><span class="o">=</span><span class="n">median</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">arr</span><span class="p">)),</span> <span class="nb">min</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">arr</span><span class="p">)))</span>
+        <span class="k">return</span> <span class="n">ChannelStats</span><span class="p">(</span><span class="n">mean</span><span class="o">=</span><span class="n">mean</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="n">std</span><span class="p">,</span> <span class="n">median</span><span class="o">=</span><span class="n">median</span><span class="p">)</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_draw_segments</span><span class="p">(</span><span class="n">canvas</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">thickness</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""線分群を画像配列上に描画する。</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            canvas (numpy.ndarray): | 対象の画像配列。</span>
+<span class="sd">            lines (array-like | None): `(x1, y1, x2, y2)` を要素に持つ線分データ。`None` や空の場合は何も| しません。</span>
+<span class="sd">            color (tuple[int, ...] | int): | 色。</span>
+<span class="sd">            thickness (int, optional): 線の太さ。</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            numpy.ndarray: 線分を| した画像配列（`canvas` と同一オブジェクト）。</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">lines</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">canvas</span>
+        <span class="n">segments</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">segments</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">canvas</span>
+        <span class="k">for</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y2</span> <span class="ow">in</span> <span class="n">segments</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+            <span class="n">cv2</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">canvas</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">x1</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">y1</span><span class="p">)),</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">x2</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">y2</span><span class="p">)),</span> <span class="n">color</span><span class="p">,</span> <span class="n">thickness</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">canvas</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_roi</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">by</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">ex</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">ey</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""ROI（関心領域）座標を検証し、画像範囲内の `(bx, by, ex, ey)` を返す。</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            bx (int, optional): 左上 X 座標。</span>
+<span class="sd">            by (int, optional): 左上 Y 座標。</span>
+<span class="sd">            ex (int | None, optional): 右下 X 座標（排他的）。`None` の場合は画像幅。</span>
+<span class="sd">            ey (int | None, optional): 右下 Y 座標（排他的）。`None` の場合は画像高さ。</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple[int, int, int, int]: 検証済みの `(bx, by, ex, ey)`。</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">resolve_roi</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bitmap</span><span class="p">,</span> <span class="n">bx</span><span class="p">,</span> <span class="n">by</span><span class="p">,</span> <span class="n">ex</span><span class="p">,</span> <span class="n">ey</span><span class="p">)</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_lut</span><span class="p">(</span><span class="n">lut</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""ルックアップテーブルを検証し、長さ 256 の `np.uint8` 配列として返す。</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            lut (array-like): 検証対象のルックアップテーブル。</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            numpy.ndarray: 検証済みの `np.uint8` 配列（要素数 256）。</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">validate_lut</span><span class="p">(</span><span class="n">lut</span><span class="p">)</span>
+
+    <span class="c1"># 画像生成</span>
+<div class="viewcode-block" id="UOpenCV.from_array">
+<a class="viewcode-back" href="../../api/uopencv.html#uopencv.UOpenCV.from_array">[ドキュメント]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_array</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">bitmap</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"color"</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UOpenCV</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""NumPy 配列から `UOpenCV` インスタンスを生成する。</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            bitmap (numpy.ndarray): 画像データ配列（コピーせず参照せず、コピーして保持します）。</span>
+<span class="sd">            kind (str, optional): 画像種別（`'color'`, `'gray'`, `'binary'` など）。</span>
+<span class="sd">            name (str, optional): 画像名。</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            UOpenCV: 生成された画像オブジェクト。</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            TypeError: `bitmap` が `numpy.ndarray` でない場合。</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bitmap</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"bitmap は numpy.ndarray で指定してください: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">bitmap</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">instance</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">()</span>
+        <span class="n">instance</span><span class="o">.</span><span class="n">_bitmap</span> <span class="o">=</span> <span class="n">bitmap</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">instance</span><span class="o">.</span><span class="n">_name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="n">instance</span><span class="o">.</span><span class="n">_kind</span> <span class="o">=</span> <span class="n">kind</span>
+        <span class="n">instance</span><span class="o">.</span><span class="n">_log</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"from_array(shape=</span><span class="si">{</span><span class="n">bitmap</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, kind=</span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2">)"</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">instance</span></div>
+
+
+<div class="viewcode-block" id="UOpenCV.blank_image">
+<a class="viewcode-back" href="../../api/uopencv.html#uopencv.UOpenCV.blank_image">[ドキュメント]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">blank_image</span><span class="p">(</span><span class="n">height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UOpenCV</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""高さと幅を指定して単色のカラー画像を生成する。</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            height (int): 画像の高さ（1 以上）。</span>
+<span class="sd">            width (int): 画像の幅（1 以上）。</span>
+<span class="sd">            color (int, optional): 塗りつぶす画素値（全チャンネル共通）。</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            UOpenCV: 生成されたカラー画像オブジェクト（`kind='color'`）。</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: `height` または `width` が 0 以下の場合。</span>
+<span class="sd">        """</span>
+        <span class="n">height</span> <span class="o">=</span> <span class="n">require_positive_int</span><span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"height"</span><span class="p">)</span>
+        <span class="n">width</span> <span class="o">=</span> <span class="n">require_positive_int</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"width"</span><span class="p">)</span>
+        <span class="n">temp</span> <span class="o">=</span> <span class="n">UOpenCV</span><span class="p">()</span>
+        <span class="n">temp</span><span class="o">.</span><span class="n">_bitmap</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="n">height</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">color</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+        <span class="n">temp</span><span class="o">.</span><span class="n">_name</span> <span class="o">=</span> <span class="s2">"blank"</span>
+        <span class="n">temp</span><span class="o">.</span><span class="n">_kind</span> <span class="o">=</span> <span class="s2">"color"</span>
+        <span class="n">temp</span><span class="o">.</span><span class="n">_log</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"blank_image()"</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">temp</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, Y.ENDOU.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,6 +1,6 @@
 BSD 3-Clause License
 
-Copyright (c) 2024, endou2022
+Copyright (c) 2026, Y.ENDOU
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are met:
@@ -26,3 +26,27 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+-------------------
+BSD 3条項ライセンス
+
+Copyright (c) 2026, Y.ENDOU
+
+ソースコード形式かバイナリ形式か、変更の有無にかかわらず、以下の条件を満たす場合
+に限り、再配布および使用が許可されます。
+1. ソースコードを再配布する場合、上記の著作権表示、本条件リスト、および以下の免
+責事項を保持すること。
+2. バイナリ形式で再配布する場合、上記の著作権表示、本条件リスト、および以下の免
+責事項を、配布物とともに提供されるドキュメントやその他の資料に記載すること。
+3. 著作権者や貢献者の名前を、事前の書面による特別な許可なく、本ソフトウェアから
+派生した製品の推奨や宣伝に使用してはならない。
+本ソフトウェアは、著作権者および貢献者によって「現状のまま」提供されるものとし、
+明示的か黙示的かを問わず、商品性や特定の目的への適合性に関する黙示の保証を含む
+（ただしこれらに限定されない）いかなる保証も行わない。著作権者または貢献者は、
+本ソフトウェアの使用から生じるいかなる直接的、間接的、付随的、特別、懲罰的、また
+は結果的損害（代替品や代替サービスの調達、使用機会の喪失、データや利益の損失、あ
+るいは業務の中断などを含むが、これらに限定されない）に対しても、それが契約責任、
+厳格責任、不法行為（過失その他を含む）のいずれに基づくか、またどのように生じたか
+に関わらず、一切の責任を負わない。たとえそのような損害の可能性について事前に知ら
+されていた場合であっても同様とする。

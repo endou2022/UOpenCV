@@ -1,0 +1,2362 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UOpenCV クラス &mdash; UOpenCV 2.0.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c8adcb1d"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=4755f45a"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="データクラス（設定・処理結果）" href="types.html" />
+    <link rel="prev" title="UOpenCV API 仕様書" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            UOpenCV
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">API リファレンス</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">UOpenCV クラス</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#uopencv.UOpenCV"><code class="docutils literal notranslate"><span class="pre">UOpenCV</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.__init__"><code class="docutils literal notranslate"><span class="pre">UOpenCV.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.bitmap"><code class="docutils literal notranslate"><span class="pre">UOpenCV.bitmap</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.name"><code class="docutils literal notranslate"><span class="pre">UOpenCV.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.kind"><code class="docutils literal notranslate"><span class="pre">UOpenCV.kind</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.shape"><code class="docutils literal notranslate"><span class="pre">UOpenCV.shape</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.width"><code class="docutils literal notranslate"><span class="pre">UOpenCV.width</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.height"><code class="docutils literal notranslate"><span class="pre">UOpenCV.height</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.ndim"><code class="docutils literal notranslate"><span class="pre">UOpenCV.ndim</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.log"><code class="docutils literal notranslate"><span class="pre">UOpenCV.log</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.channel"><code class="docutils literal notranslate"><span class="pre">UOpenCV.channel</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.from_array"><code class="docutils literal notranslate"><span class="pre">UOpenCV.from_array()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.blank_image"><code class="docutils literal notranslate"><span class="pre">UOpenCV.blank_image()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.Canny"><code class="docutils literal notranslate"><span class="pre">UOpenCV.Canny()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.FastLineDetector"><code class="docutils literal notranslate"><span class="pre">UOpenCV.FastLineDetector()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.GaussianBlur"><code class="docutils literal notranslate"><span class="pre">UOpenCV.GaussianBlur()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.HoughCircles"><code class="docutils literal notranslate"><span class="pre">UOpenCV.HoughCircles()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.HoughLines"><code class="docutils literal notranslate"><span class="pre">UOpenCV.HoughLines()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.HoughLinesP"><code class="docutils literal notranslate"><span class="pre">UOpenCV.HoughLinesP()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.Laplacian"><code class="docutils literal notranslate"><span class="pre">UOpenCV.Laplacian()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.LineSegmentDetector"><code class="docutils literal notranslate"><span class="pre">UOpenCV.LineSegmentDetector()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.Sobel"><code class="docutils literal notranslate"><span class="pre">UOpenCV.Sobel()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.adaptiveThreshold"><code class="docutils literal notranslate"><span class="pre">UOpenCV.adaptiveThreshold()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.addWeighted"><code class="docutils literal notranslate"><span class="pre">UOpenCV.addWeighted()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.applyColorMap"><code class="docutils literal notranslate"><span class="pre">UOpenCV.applyColorMap()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.bilateralFilter"><code class="docutils literal notranslate"><span class="pre">UOpenCV.bilateralFilter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.bitwise_not"><code class="docutils literal notranslate"><span class="pre">UOpenCV.bitwise_not()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.bitwise_not_brightness"><code class="docutils literal notranslate"><span class="pre">UOpenCV.bitwise_not_brightness()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.blur"><code class="docutils literal notranslate"><span class="pre">UOpenCV.blur()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.calcHist"><code class="docutils literal notranslate"><span class="pre">UOpenCV.calcHist()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.convertScaleAbs"><code class="docutils literal notranslate"><span class="pre">UOpenCV.convertScaleAbs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.convert_contrast_brightness"><code class="docutils literal notranslate"><span class="pre">UOpenCV.convert_contrast_brightness()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.convert_histogram_avg_std"><code class="docutils literal notranslate"><span class="pre">UOpenCV.convert_histogram_avg_std()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.cvtColor"><code class="docutils literal notranslate"><span class="pre">UOpenCV.cvtColor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.detailEnhance"><code class="docutils literal notranslate"><span class="pre">UOpenCV.detailEnhance()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.dft"><code class="docutils literal notranslate"><span class="pre">UOpenCV.dft()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.dilate"><code class="docutils literal notranslate"><span class="pre">UOpenCV.dilate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.edgePreservingFilter"><code class="docutils literal notranslate"><span class="pre">UOpenCV.edgePreservingFilter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.equalizeHist"><code class="docutils literal notranslate"><span class="pre">UOpenCV.equalizeHist()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.equalize_hist_clahe"><code class="docutils literal notranslate"><span class="pre">UOpenCV.equalize_hist_clahe()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.erode"><code class="docutils literal notranslate"><span class="pre">UOpenCV.erode()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.expand_histogram"><code class="docutils literal notranslate"><span class="pre">UOpenCV.expand_histogram()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.fastNlMeansDenoising"><code class="docutils literal notranslate"><span class="pre">UOpenCV.fastNlMeansDenoising()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.filter2D"><code class="docutils literal notranslate"><span class="pre">UOpenCV.filter2D()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.findContours"><code class="docutils literal notranslate"><span class="pre">UOpenCV.findContours()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.get3data"><code class="docutils literal notranslate"><span class="pre">UOpenCV.get3data()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.get7data"><code class="docutils literal notranslate"><span class="pre">UOpenCV.get7data()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.get_line_data"><code class="docutils literal notranslate"><span class="pre">UOpenCV.get_line_data()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.get_neighborhood"><code class="docutils literal notranslate"><span class="pre">UOpenCV.get_neighborhood()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.getpixel"><code class="docutils literal notranslate"><span class="pre">UOpenCV.getpixel()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.grayscale"><code class="docutils literal notranslate"><span class="pre">UOpenCV.grayscale()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.idft"><code class="docutils literal notranslate"><span class="pre">UOpenCV.idft()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.imread"><code class="docutils literal notranslate"><span class="pre">UOpenCV.imread()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.imshow"><code class="docutils literal notranslate"><span class="pre">UOpenCV.imshow()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.imwrite"><code class="docutils literal notranslate"><span class="pre">UOpenCV.imwrite()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.isolation_point_elimination_black"><code class="docutils literal notranslate"><span class="pre">UOpenCV.isolation_point_elimination_black()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.isolation_point_elimination_white"><code class="docutils literal notranslate"><span class="pre">UOpenCV.isolation_point_elimination_white()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.labeling_overlay"><code class="docutils literal notranslate"><span class="pre">UOpenCV.labeling_overlay()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.labeling_paint"><code class="docutils literal notranslate"><span class="pre">UOpenCV.labeling_paint()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.lookup_table"><code class="docutils literal notranslate"><span class="pre">UOpenCV.lookup_table()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.lookup_table_brightness"><code class="docutils literal notranslate"><span class="pre">UOpenCV.lookup_table_brightness()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.medianBlur"><code class="docutils literal notranslate"><span class="pre">UOpenCV.medianBlur()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.monotone"><code class="docutils literal notranslate"><span class="pre">UOpenCV.monotone()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.morphologyEx"><code class="docutils literal notranslate"><span class="pre">UOpenCV.morphologyEx()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.morphology_gradient"><code class="docutils literal notranslate"><span class="pre">UOpenCV.morphology_gradient()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.normalize"><code class="docutils literal notranslate"><span class="pre">UOpenCV.normalize()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.oilPainting"><code class="docutils literal notranslate"><span class="pre">UOpenCV.oilPainting()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.operation"><code class="docutils literal notranslate"><span class="pre">UOpenCV.operation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.pencilSketch"><code class="docutils literal notranslate"><span class="pre">UOpenCV.pencilSketch()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.posterization"><code class="docutils literal notranslate"><span class="pre">UOpenCV.posterization()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.projection_distribution_h"><code class="docutils literal notranslate"><span class="pre">UOpenCV.projection_distribution_h()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.projection_distribution_v"><code class="docutils literal notranslate"><span class="pre">UOpenCV.projection_distribution_v()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.read_2d_filter"><code class="docutils literal notranslate"><span class="pre">UOpenCV.read_2d_filter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.read_lookuptable"><code class="docutils literal notranslate"><span class="pre">UOpenCV.read_lookuptable()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.resize"><code class="docutils literal notranslate"><span class="pre">UOpenCV.resize()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.sampling_bgr"><code class="docutils literal notranslate"><span class="pre">UOpenCV.sampling_bgr()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.sampling_hsv"><code class="docutils literal notranslate"><span class="pre">UOpenCV.sampling_hsv()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.setpixel"><code class="docutils literal notranslate"><span class="pre">UOpenCV.setpixel()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.shading_black"><code class="docutils literal notranslate"><span class="pre">UOpenCV.shading_black()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.shading_blackhat"><code class="docutils literal notranslate"><span class="pre">UOpenCV.shading_blackhat()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.shading_unevenness"><code class="docutils literal notranslate"><span class="pre">UOpenCV.shading_unevenness()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.shading_white_black"><code class="docutils literal notranslate"><span class="pre">UOpenCV.shading_white_black()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.stretch_histogram"><code class="docutils literal notranslate"><span class="pre">UOpenCV.stretch_histogram()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.stylization"><code class="docutils literal notranslate"><span class="pre">UOpenCV.stylization()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.thinning"><code class="docutils literal notranslate"><span class="pre">UOpenCV.thinning()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.threshold"><code class="docutils literal notranslate"><span class="pre">UOpenCV.threshold()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.unsharp"><code class="docutils literal notranslate"><span class="pre">UOpenCV.unsharp()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uopencv.UOpenCV.waitKey"><code class="docutils literal notranslate"><span class="pre">UOpenCV.waitKey()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="types.html">データクラス（設定・処理結果）</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">UOpenCV</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">UOpenCV クラス</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/uopencv.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="uopencv">
+<h1>UOpenCV クラス<a class="headerlink" href="#uopencv" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="uopencv.UOpenCV">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uopencv.</span></span><span class="sig-name descname"><span class="pre">UOpenCV</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uopencv/core.html#UOpenCV"><span class="viewcode-link"><span class="pre">[ソース]</span></span></a><a class="headerlink" href="#uopencv.UOpenCV" title="Link to this definition"></a></dt>
+<dd><p>ベースクラス: <code class="xref py py-class docutils literal notranslate"><span class="pre">IOMixin</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">PixelAnalysisMixin</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">TransformMixin</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ShadingMixin</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">HistogramMixin</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">FilterMixin</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">MorphologyMixin</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">EdgeDetectionMixin</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">EffectsMixin</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">BinaryMixin</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ArithmeticMixin</span></code></p>
+<p>OpenCV (opencv-contrib-python) をラップした画像処理クラス。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filename</strong> (<em>str</em><em> | </em><em>None</em>)</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uopencv/core.html#UOpenCV.__init__"><span class="viewcode-link"><span class="pre">[ソース]</span></span></a><a class="headerlink" href="#uopencv.UOpenCV.__init__" title="Link to this definition"></a></dt>
+<dd><p>コンストラクタ。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filename</strong> (<em>str</em><em>, </em><em>optional</em>) -- 読み込む画像ファイル名。指定した場合は <cite>imread()</cite> を実行します。</p>
+</dd>
+<dt class="field-even">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.bitmap">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bitmap</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.UOpenCV.bitmap" title="Link to this definition"></a></dt>
+<dd><p>OpenCV の画像データ配列を返す。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.name">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#uopencv.UOpenCV.name" title="Link to this definition"></a></dt>
+<dd><p>画像名を返す。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.kind">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">kind</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#uopencv.UOpenCV.kind" title="Link to this definition"></a></dt>
+<dd><p>画像種別（<cite>'no_data'</cite>, <cite>'color'</cite>, <cite>'gray'</cite>, <cite>'binary'</cite>, <cite>'fft'</cite> など）を返す。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.shape">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">shape</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#uopencv.UOpenCV.shape" title="Link to this definition"></a></dt>
+<dd><p>画像データの形状 (<cite>shape</cite>) を返す。未読み込みの場合は <cite>None</cite>。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.width">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#uopencv.UOpenCV.width" title="Link to this definition"></a></dt>
+<dd><p>画像の幅（ピクセル数）を返す。未読み込みの場合は <cite>0</cite>。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.height">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">height</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#uopencv.UOpenCV.height" title="Link to this definition"></a></dt>
+<dd><p>画像の高さ（ピクセル数）を返す。未読み込みの場合は <cite>0</cite>。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.ndim">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ndim</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#uopencv.UOpenCV.ndim" title="Link to this definition"></a></dt>
+<dd><p>画像データ配列の次元数を返す。未読み込みの場合は <cite>0</cite>。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.log">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">log</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#uopencv.UOpenCV.log" title="Link to this definition"></a></dt>
+<dd><p>これまでの処理履歴リストを返す。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.channel">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">channel</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#uopencv.UOpenCV.channel" title="Link to this definition"></a></dt>
+<dd><p>画像のチャンネル数を返す。未読み込みの場合は <cite>0</cite>。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.from_array">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bitmap</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'color'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uopencv/core.html#UOpenCV.from_array"><span class="viewcode-link"><span class="pre">[ソース]</span></span></a><a class="headerlink" href="#uopencv.UOpenCV.from_array" title="Link to this definition"></a></dt>
+<dd><p>NumPy 配列から <cite>UOpenCV</cite> インスタンスを生成する。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bitmap</strong> (<em>numpy.ndarray</em>) -- 画像データ配列（コピーせず参照せず、コピーして保持します）。</p></li>
+<li><p><strong>kind</strong> (<em>str</em><em>, </em><em>optional</em>) -- 画像種別（<cite>'color'</cite>, <cite>'gray'</cite>, <cite>'binary'</cite> など）。</p></li>
+<li><p><strong>name</strong> (<em>str</em><em>, </em><em>optional</em>) -- 画像名。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>生成された画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>TypeError</strong> -- <cite>bitmap</cite> が <cite>numpy.ndarray</cite> でない場合。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.blank_image">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">blank_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uopencv/core.html#UOpenCV.blank_image"><span class="viewcode-link"><span class="pre">[ソース]</span></span></a><a class="headerlink" href="#uopencv.UOpenCV.blank_image" title="Link to this definition"></a></dt>
+<dd><p>高さと幅を指定して単色のカラー画像を生成する。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>height</strong> (<em>int</em>) -- 画像の高さ（1 以上）。</p></li>
+<li><p><strong>width</strong> (<em>int</em>) -- 画像の幅（1 以上）。</p></li>
+<li><p><strong>color</strong> (<em>int</em><em>, </em><em>optional</em>) -- 塗りつぶす画素値（全チャンネル共通）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>生成されたカラー画像オブジェクト（<cite>kind='color'</cite>）。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- <cite>height</cite> または <cite>width</cite> が 0 以下の場合。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.Canny">
+<span class="sig-name descname"><span class="pre">Canny</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">threshold1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">150</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">apertureSize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.Canny" title="Link to this definition"></a></dt>
+<dd><p>Canny 法によるエッジ検出を行う。</p>
+<p>カラー画像の場合は内部でグレースケール変換してから処理します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>threshold1</strong> (<em>float</em><em>, </em><em>optional</em>) -- ヒステリシス処理の最小閾値。</p></li>
+<li><p><strong>threshold2</strong> (<em>float</em><em>, </em><em>optional</em>) -- ヒステリシス処理の最大閾値。</p></li>
+<li><p><strong>apertureSize</strong> (<em>int</em><em>, </em><em>optional</em>) -- Sobel フィルタのサイズ（3, 5, 7 のいずれか）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>2 値エッジ画像オブジェクト（<cite>kind='binary'</cite>）。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- <cite>apertureSize</cite> が 3, 5, 7 以外の場合。</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://kuroro.blog/python/wOt3yEohr7oQt1qzif71/">https://kuroro.blog/python/wOt3yEohr7oQt1qzif71/</a> (2022/01/28)
+- OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.Canny</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.FastLineDetector">
+<span class="sig-name descname"><span class="pre">FastLineDetector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">length_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.41421356</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">canny_th1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">canny_th2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">150</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">canny_aperture_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_merge</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pcolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">255)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.FastLineDetector" title="Link to this definition"></a></dt>
+<dd><p>Fast Line Detector による線分検出を行う。</p>
+<p>カラー画像の場合は内部でグレースケール変換してから検出します。
+利用には <cite>opencv-contrib-python`（`cv2.ximgproc</cite>）が必要です。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>length_threshold</strong> (<em>int</em><em>, </em><em>optional</em>) -- これより短い線分を破棄する長さ閾値。</p></li>
+<li><p><strong>distance_threshold</strong> (<em>float</em><em>, </em><em>optional</em>) -- 仮説線分から外れ値とみなす距離閾値。</p></li>
+<li><p><strong>canny_th1</strong> (<em>float</em><em>, </em><em>optional</em>) -- Canny ヒステリシス処理の 1 番目の閾値。</p></li>
+<li><p><strong>canny_th2</strong> (<em>float</em><em>, </em><em>optional</em>) -- Canny ヒステリシス処理の 2 番目の閾値。</p></li>
+<li><p><strong>canny_aperture_size</strong> (<em>int</em><em>, </em><em>optional</em>) -- Canny の Sobel アパチャーサイズ（0, 3, 5, 7 のいずれか）。</p></li>
+<li><p><strong>do_merge</strong> (<em>bool</em><em>, </em><em>optional</em>) -- <cite>True</cite> の場合、線分の増分マージを実行します。</p></li>
+<li><p><strong>pcolor</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>, </em><em>int</em><em>]</em><em>, </em><em>optional</em>) -- 抽出した線分の| 色 (B, G, R)。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>線分が| されたカラー画像（<cite>image</cite>, <cite>kind='color'</cite>）と</dt><dd><p>float 型の線分座標 <cite>(x1, y1, x2, y2)</cite> 配列（<cite>lines</cite>）。</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="types.html#uopencv.LineDetectionResult" title="uopencv.LineDetectionResult">LineDetectionResult</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ImportError</strong> -- <cite>cv2.ximgproc</cite> が利用できない場合。</p></li>
+<li><p><strong>ValueError</strong> -- <cite>canny_aperture_size</cite> が 0, 3, 5, 7 以外の場合。</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://nsr-9.hatenablog.jp/entry/2021/08/12/200000">https://nsr-9.hatenablog.jp/entry/2021/08/12/200000</a> (2022/02/22)</p></li>
+<li><p><a class="reference external" href="https://emotionexplorer.blog.fc2.com/blog-entry-128.html">https://emotionexplorer.blog.fc2.com/blog-entry-128.html</a> (2022/02/22)</p></li>
+<li><p>OpenCV 互換のため、メソッド名は OpenCV の <cite>cv2.ximgproc.createFastLineDetector</cite> に合わせています。</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.GaussianBlur">
+<span class="sig-name descname"><span class="pre">GaussianBlur</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigmaX</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.GaussianBlur" title="Link to this definition"></a></dt>
+<dd><p>ガウシアンフィルタを適用する。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ksize</strong> (<em>int</em><em>, </em><em>optional</em>) -- カーネルサイズ（1 以上の奇数。偶数は +1 補正）。</p></li>
+<li><p><strong>sigmaX</strong> (<em>float</em><em>, </em><em>optional</em>) -- X 方向のガウス標準偏差。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>フィルタ適用後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.GaussianBlur</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.HoughCircles">
+<span class="sig-name descname"><span class="pre">HoughCircles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.HOUGH_GRADIENT</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minDist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minRadius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxRadius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pcolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">255)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.HoughCircles" title="Link to this definition"></a></dt>
+<dd><p>ハフ変換で円を検出し、コピー画像に描画して返す。</p>
+<p>カラー画像の場合は内部でグレースケール変換してから検出します。
+エッジ勾配を利用するため、事前にぼかしておくと検出しやすくなります。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>method</strong> (<em>int</em><em>, </em><em>optional</em>) -- ハフ変換の手法（<cite>cv2.HOUGH_GRADIENT</cite> または <cite>cv2.HOUGH_GRADIENT_ALT</cite>）。</p></li>
+<li><p><strong>dp</strong> (<em>float</em><em>, </em><em>optional</em>) -- 投票器の解像度（正の値）。</p></li>
+<li><p><strong>minDist</strong> (<em>float</em><em>, </em><em>optional</em>) -- 検出される円の中心間の最小距離（正の値）。</p></li>
+<li><p><strong>param1</strong> (<em>float</em><em>, </em><em>optional</em>) -- Canny 法のヒステリシス閾値。</p></li>
+<li><p><strong>param2</strong> (<em>float</em><em>, </em><em>optional</em>) -- 円中心検出の閾値。小さいほど誤検出が増え、大きいほど未検出が増えます。</p></li>
+<li><p><strong>minRadius</strong> (<em>int</em><em>, </em><em>optional</em>) -- 検出する円の半径の下限。</p></li>
+<li><p><strong>maxRadius</strong> (<em>int</em><em>, </em><em>optional</em>) -- 検出する円の半径の上限（0 以下の場合は制限なし）。</p></li>
+<li><p><strong>pcolor</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>, </em><em>int</em><em>]</em><em>, </em><em>optional</em>) -- 抽出した円と中心点の| 色 (B, G, R)。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>検出結果を| したカラー画像（<cite>image</cite>, <cite>kind='color'</cite>）と</dt><dd><p>検出円データ（<cite>circles</cite>: <cite>int32</cite> 配列、未検出時は <cite>None</cite>）。</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="types.html#uopencv.HoughCirclesResult" title="uopencv.HoughCirclesResult">HoughCirclesResult</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- <cite>dp</cite> または <cite>minDist</cite> が 0 以下の場合。</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_houghcircles/py_houghcircles.html">http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_houghcircles/py_houghcircles.html</a> (2022/01/29)
+- OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.HoughCircles</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.HoughLines">
+<span class="sig-name descname"><span class="pre">HoughLines</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rho</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.017453292519943295</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pcolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">255)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.HoughLines" title="Link to this definition"></a></dt>
+<dd><p>古典的ハフ変換で直線を検出し、コピー画像に描画して返す。</p>
+<p>2 値画像専用です。事前に細線化またはエッジ検出を行ってください。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rho</strong> (<em>float</em><em>, </em><em>optional</em>) -- 距離分解能 (ピクセル単位)。</p></li>
+<li><p><strong>theta</strong> (<em>float</em><em>, </em><em>optional</em>) -- 角度分解能 (ラジアン単位)。</p></li>
+<li><p><strong>threshold</strong> (<em>int</em><em>, </em><em>optional</em>) -- 直線と判断する投票数の閾値。</p></li>
+<li><p><strong>pcolor</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>, </em><em>int</em><em>]</em><em>, </em><em>optional</em>) -- 抽出した直線の| 色 (B, G, R)。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>直線が描画されたカラー画像（<cite>image</cite>, <cite>kind='color'</cite>）と</dt><dd><p><cite>(rho, theta)</cite> の配列（<cite>lines</cite>、未検出時は <cite>None</cite>）。</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="types.html#uopencv.HoughLinesDetectionResult" title="uopencv.HoughLinesDetectionResult">HoughLinesDetectionResult</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- 2 値画像でない場合。</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://www.hello-python.com/2018/02/27/opencv%E3%82%92%E4%BD%BF%E3%81%84%E3%83%8F%E3%83%95%E5%A4%89%E6%8F%9B%E3%81%A7%E7%94%BB%E5%83%8F%E3%81%8B%E3%82%89%E7%9B%B4%E7%B7%9A%E3%82%92%E6%8E%A2%E3%81%99/">https://www.hello-python.com/2018/02/27/opencv%E3%82%92%E4%BD%BF%E3%81%84%E3%83%8F%E3%83%95%E5%A4%89%E6%8F%9B%E3%81%A7%E7%94%BB%E5%83%8F%E3%81%8B%E3%82%89%E7%9B%B4%E7%B7%9A%E3%82%92%E6%8E%A2%E3%81%99/</a> (2022/01/28)
+- OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.HoughLines</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.HoughLinesP">
+<span class="sig-name descname"><span class="pre">HoughLinesP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rho</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">np.float64(0.017453292519943295)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minLineLength</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxLineGap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pcolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">255)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.HoughLinesP" title="Link to this definition"></a></dt>
+<dd><p>確率的ハフ変換で線分を検出し、コピー画像に描画して返す。</p>
+<p>カラー画像の場合は内部でグレースケール変換してから検出します。
+事前に Canny 法などでエッジ検出しておくと精度が向上します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rho</strong> (<em>float</em><em>, </em><em>optional</em>) -- 距離分解能 (ピクセル単位)。</p></li>
+<li><p><strong>theta</strong> (<em>float</em><em>, </em><em>optional</em>) -- 角度分解能 (ラジアン単位)。</p></li>
+<li><p><strong>threshold</strong> (<em>int</em><em>, </em><em>optional</em>) -- 直線と判断する投票数の閾値。</p></li>
+<li><p><strong>minLineLength</strong> (<em>float</em><em>, </em><em>optional</em>) -- 線分とみなす最小長さ。</p></li>
+<li><p><strong>maxLineGap</strong> (<em>float</em><em>, </em><em>optional</em>) -- 同一直線とみなす点間隔の最大長。</p></li>
+<li><p><strong>pcolor</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>, </em><em>int</em><em>]</em><em>, </em><em>optional</em>) -- 抽出した線分の| 色 (B, G, R)。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>線分が| されたカラー画像（<cite>image</cite>, <cite>kind='color'</cite>）と</dt><dd><p>線分座標 <cite>(x1, y1, x2, y2)</cite> の配列（<cite>lines</cite>、未検出時は <cite>None</cite>）。</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="types.html#uopencv.LineDetectionResult" title="uopencv.LineDetectionResult">LineDetectionResult</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://shikaku-mafia.com/cv2-houghlinesp/">https://shikaku-mafia.com/cv2-houghlinesp/</a> (2022/01/28)</p></li>
+<li><p><a class="reference external" href="https://kuroro.blog/python/nNffXtmWKE3lEa6bbbSw/?msclkid=4fe47fd0d0d111ec806084accc8a4b46">https://kuroro.blog/python/nNffXtmWKE3lEa6bbbSw/?msclkid=4fe47fd0d0d111ec806084accc8a4b46</a> (2022/05/11)</p></li>
+<li><p>OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.HoughLinesP</cite> に合わせています。</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.Laplacian">
+<span class="sig-name descname"><span class="pre">Laplacian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.Laplacian" title="Link to this definition"></a></dt>
+<dd><p>Laplacian フィルタ（2 次微分フィルタ）を適用する。</p>
+<p><cite>cv2.CV_32F</cite> で微分計算後、<cite>offset</cite> を加算して 0〜255 にクリップします。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ksize</strong> (<em>int</em><em>, </em><em>optional</em>) -- カーネルサイズ（1〜31 の奇数。偶数は +1 補正）。</p></li>
+<li><p><strong>offset</strong> (<em>float</em><em>, </em><em>optional</em>) -- 計算結果に加算する値。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>フィルタ適用後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.Laplacian</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.LineSegmentDetector">
+<span class="sig-name descname"><span class="pre">LineSegmentDetector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">refine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.LSD_REFINE_STD</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ang_th</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">22.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">density_th</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.7</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1024</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pcolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">255)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.LineSegmentDetector" title="Link to this definition"></a></dt>
+<dd><p>Line Segment Detector (LSD) による線分検出を行う。</p>
+<p>カラー画像の場合は内部でグレースケール変換してから検出します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>refine</strong> (<em>int</em><em>, </em><em>optional</em>) -- 検出線分の洗練方法（例: <cite>cv2.LSD_REFINE_STD</cite>）。</p></li>
+<li><p><strong>scale</strong> (<em>float</em><em>, </em><em>optional</em>) -- 検出用画像の縮小倍率。</p></li>
+<li><p><strong>sigma_scale</strong> (<em>float</em><em>, </em><em>optional</em>) -- ガウシアンフィルタのシグマ係数。</p></li>
+<li><p><strong>quant</strong> (<em>float</em><em>, </em><em>optional</em>) -- 勾配ノルムの量子化誤差上限。</p></li>
+<li><p><strong>ang_th</strong> (<em>float</em><em>, </em><em>optional</em>) -- 勾配角度の許容誤差（度）。</p></li>
+<li><p><strong>log_eps</strong> (<em>float</em><em>, </em><em>optional</em>) -- 検出閾値 (<cite>-log10(NFA)</cite>)。</p></li>
+<li><p><strong>density_th</strong> (<em>float</em><em>, </em><em>optional</em>) -- 領域内の整合点密度の下限。</p></li>
+<li><p><strong>n_bins</strong> (<em>int</em><em>, </em><em>optional</em>) -- 勾配ノルムの疑似ソート用ビン数。</p></li>
+<li><p><strong>pcolor</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>, </em><em>int</em><em>]</em><em>, </em><em>optional</em>) -- 抽出した線分の| 色 (B, G, R)。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>線分が| されたカラー画像（<cite>image</cite>, <cite>kind='color'</cite>）と</dt><dd><p>線分座標 <cite>(x1, y1, x2, y2)</cite> 配列（<cite>lines</cite>）。</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="types.html#uopencv.LineDetectionResult" title="uopencv.LineDetectionResult">LineDetectionResult</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://emotionexplorer.blog.fc2.com/blog-entry-129.html">https://emotionexplorer.blog.fc2.com/blog-entry-129.html</a> (2022/02/22)
+- OpenCV 互換のため、メソッド名は OpenCV の <cite>cv2.createLineSegmentDetector</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.Sobel">
+<span class="sig-name descname"><span class="pre">Sobel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.Sobel" title="Link to this definition"></a></dt>
+<dd><p>Sobel フィルタ（1 次微分フィルタ）を適用する。</p>
+<p><cite>cv2.CV_32F</cite> で微分計算後、<cite>offset</cite> を加算して 0〜255 にクリップします。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dx</strong> (<em>int</em><em>, </em><em>optional</em>) -- X 方向の微分次数。</p></li>
+<li><p><strong>dy</strong> (<em>int</em><em>, </em><em>optional</em>) -- Y 方向の微分次数。
+例: <cite>(1, 0)</cite> で横方向、<cite>(0, 1)</cite> で縦方向、<cite>(1, 1)</cite> で斜め方向の輪郭検出。</p></li>
+<li><p><strong>ksize</strong> (<em>int</em><em>, </em><em>optional</em>) -- カーネルサイズ（1〜7 の奇数、または Scharr フィルタの <cite>-1</cite> / <cite>cv2.FILTER_SCHARR</cite>）。</p></li>
+<li><p><strong>offset</strong> (<em>float</em><em>, </em><em>optional</em>) -- 計算結果に加算する値。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>フィルタ適用後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="http://whitewell.sakura.ne.jp/OpenCV/py_tutorials/py_imgproc/py_gradients/py_gradients.html">http://whitewell.sakura.ne.jp/OpenCV/py_tutorials/py_imgproc/py_gradients/py_gradients.html</a> (2022/02/01)
+- OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.Sobel</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.adaptiveThreshold">
+<span class="sig-name descname"><span class="pre">adaptiveThreshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">adaptiveMethod</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.ADAPTIVE_THRESH_MEAN_C</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thresholdType</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.THRESH_BINARY</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blockSize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">51</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">C</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.adaptiveThreshold" title="Link to this definition"></a></dt>
+<dd><p>適応的 2 値化を行う。</p>
+<p>カラー画像の場合は内部でグレースケール変換してから 2 値化します。
+近傍領域ごとに閾値を計算して 2 値化を行います。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>adaptiveMethod</strong> (<em>int</em><em>, </em><em>optional</em>) -- 閾値計算アルゴリズム
+（<cite>cv2.ADAPTIVE_THRESH_MEAN_C</cite> または <cite>cv2.ADAPTIVE_THRESH_GAUSSIAN_C</cite>）。</p></li>
+<li><p><strong>thresholdType</strong> (<em>int</em><em>, </em><em>optional</em>) -- 2 値化の種類
+（<cite>cv2.THRESH_BINARY</cite> または <cite>cv2.THRESH_BINARY_INV</cite>）。</p></li>
+<li><p><strong>blockSize</strong> (<em>int</em><em>, </em><em>optional</em>) -- 閾値計算に用いる近傍サイズ（3 以上の奇数。偶数は +1 補正）。</p></li>
+<li><p><strong>C</strong> (<em>float</em><em>, </em><em>optional</em>) -- 算出した閾値から引く定数。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>2 値化画像オブジェクト（<cite>kind='binary'</cite>）。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://imagingsolution.net/program/python/opencv-python/adaptivethreshold_algorithm/">https://imagingsolution.net/program/python/opencv-python/adaptivethreshold_algorithm/</a> (2022/01/23)
+- OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.adaptiveThreshold</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.addWeighted">
+<span class="sig-name descname"><span class="pre">addWeighted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">src2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.addWeighted" title="Link to this definition"></a></dt>
+<dd><p>2 つの画像を重み付き合成する。</p>
+<p><cite>dst = self * alpha + src2 * beta + gamma</cite> を計算します。
+1 チャンネル画像は内部で BGR 3 チャンネルに変換してから演算します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>alpha</strong> (<em>float</em>) -- 自身の画像に対する重み。</p></li>
+<li><p><strong>src2</strong> (<a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV"><em>UOpenCV</em></a>) -- 合成対象の画像（同じサイズ）。</p></li>
+<li><p><strong>beta</strong> (<em>float</em>) -- <cite>src2</cite> に対する重み。</p></li>
+<li><p><strong>gamma</strong> (<em>float</em>) -- 加算するオフセット値。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>合成後のカラー画像オブジェクト（<cite>kind='color'</cite>）。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.addWeighted</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.applyColorMap">
+<span class="sig-name descname"><span class="pre">applyColorMap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">colormap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.COLORMAP_JET</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.applyColorMap" title="Link to this definition"></a></dt>
+<dd><p>疑似カラー表示に変換する。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>colormap</strong> (<em>int</em><em>, </em><em>optional</em>) -- OpenCV のカラーマップ定数
+（例: <cite>cv2.COLORMAP_AUTUMN</cite>, <cite>cv2.COLORMAP_BONE</cite>, <cite>cv2.COLORMAP_JET</cite>,
+<cite>cv2.COLORMAP_WINTER</cite>, <cite>cv2.COLORMAP_RAINBOW</cite>, <cite>cv2.COLORMAP_HOT</cite>,
+<cite>cv2.COLORMAP_TURBO</cite>）。</p>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>疑似カラー画像オブジェクト（<cite>kind='color'</cite>）。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.applyColorMap</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.bilateralFilter">
+<span class="sig-name descname"><span class="pre">bilateralFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigmaColor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigmaSpace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.bilateralFilter" title="Link to this definition"></a></dt>
+<dd><p>バイラテラルフィルタ（エッジ保持平滑化）を適用する。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>d</strong> (<em>int</em><em>, </em><em>optional</em>) -- フィルタリングに用いる近傍ピクセル直径。</p></li>
+<li><p><strong>sigmaColor</strong> (<em>float</em><em>, </em><em>optional</em>) -- 色空間に関する標準偏差。大きいほど異なる色を混合して平滑化します。</p></li>
+<li><p><strong>sigmaSpace</strong> (<em>float</em><em>, </em><em>optional</em>) -- 座標空間に関する標準偏差。大きいほど遠くの画素まで平滑化に影響します。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>フィルタ適用後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.bilateralFilter</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.bitwise_not">
+<span class="sig-name descname"><span class="pre">bitwise_not</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.bitwise_not" title="Link to this definition"></a></dt>
+<dd><p>ネガポジ反転を行う。</p>
+<p>すべてのチャンネルのビットを反転します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">戻り値<span class="colon">:</span></dt>
+<dd class="field-odd"><p>反転後の画像オブジェクト。</p>
+</dd>
+<dt class="field-even">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.bitwise_not_brightness">
+<span class="sig-name descname"><span class="pre">bitwise_not_brightness</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.bitwise_not_brightness" title="Link to this definition"></a></dt>
+<dd><p>輝度のみを反転する。</p>
+<p>カラー画像の場合は輝度チャンネル (YUV の Y) のみを反転します。
+カラー画像以外は <cite>bitwise_not()</cite> と同じ結果になります。</p>
+<dl class="field-list simple">
+<dt class="field-odd">戻り値<span class="colon">:</span></dt>
+<dd class="field-odd"><p>輝度反転後の画像オブジェクト。</p>
+</dd>
+<dt class="field-even">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.blur">
+<span class="sig-name descname"><span class="pre">blur</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.blur" title="Link to this definition"></a></dt>
+<dd><p>単純平滑化（平均化フィルタ）を行う。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ksize</strong> (<em>int</em><em>, </em><em>optional</em>) -- カーネルサイズ（1 以上の奇数。偶数は +1 補正）。</p>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>平滑化後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.calcHist">
+<span class="sig-name descname"><span class="pre">calcHist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ey</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.calcHist" title="Link to this definition"></a></dt>
+<dd><p>指定領域のヒストグラムと統計量を集計する。</p>
+<p>引数をすべて省略（0 または <cite>None</cite>）した場合は画像全領域を対象にします。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bx</strong> (<em>int</em><em>, </em><em>optional</em>) -- 領域の左上 X 座標。</p></li>
+<li><p><strong>by</strong> (<em>int</em><em>, </em><em>optional</em>) -- 領域の左上 Y 座標。</p></li>
+<li><p><strong>ex</strong> (<em>int</em><em>, </em><em>optional</em>) -- 領域の右下 X 座標（排他的）。</p></li>
+<li><p><strong>ey</strong> (<em>int</em><em>, </em><em>optional</em>) -- 領域の右下 Y 座標（排他的）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>各チャンネルのヒストグラム配列と統計量（<cite>max</cite>/<cite>min</cite> は <cite>None</cite>）。</dt><dd><p>1 チャンネル画像の場合、<cite>hist_g</cite>, <cite>stat_g</cite>, <cite>hist_r</cite>, <cite>stat_r</cite> は <cite>None</cite>。</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="types.html#uopencv.HistogramResult" title="uopencv.HistogramResult">HistogramResult</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_histograms/py_histogram_begins/py_histogram_begins.html">http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_histograms/py_histogram_begins/py_histogram_begins.html</a> (2022/01/01)
+- OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.calcHist</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.convertScaleAbs">
+<span class="sig-name descname"><span class="pre">convertScaleAbs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.convertScaleAbs" title="Link to this definition"></a></dt>
+<dd><p>コントラストと明るさを変更する（全チャンネル対象）。</p>
+<p>すべてのチャンネルに対して <cite>dst = |src * alpha + beta|</cite> を計算します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>alpha</strong> (<em>float</em><em>, </em><em>optional</em>) -- コントラスト係数。<cite>alpha &gt; 1</cite> で強調、<cite>0 &lt; alpha &lt; 1</cite> で低下。</p></li>
+<li><p><strong>beta</strong> (<em>float</em><em>, </em><em>optional</em>) -- 明るさオフセット。<cite>beta &gt; 0</cite> で明るく、<cite>beta &lt; 0</cite> で暗くなります。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>変換後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://qiita.com/sitar-harmonics/items/2dcc27fc959e42ebbc44">https://qiita.com/sitar-harmonics/items/2dcc27fc959e42ebbc44</a> (2022/01/03)
+- OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.convertScaleAbs</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.convert_contrast_brightness">
+<span class="sig-name descname"><span class="pre">convert_contrast_brightness</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.convert_contrast_brightness" title="Link to this definition"></a></dt>
+<dd><p>輝度のコントラストと明るさを変更する。</p>
+<p><cite>y' = (alpha * (y - 127) + 127) + beta</cite> の LUT を用いて変換します。
+カラー画像の場合は輝度チャンネル (YUV の Y) のみに適用します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>alpha</strong> (<em>float</em><em>, </em><em>optional</em>) -- コントラスト係数。<cite>alpha &gt; 1</cite> で強調、<cite>0 &lt; alpha &lt; 1</cite> で低下。</p></li>
+<li><p><strong>beta</strong> (<em>float</em><em>, </em><em>optional</em>) -- 明るさオフセット。<cite>beta &gt; 0</cite> で明るく、<cite>beta &lt; 0</cite> で暗くなります。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>変換後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://algorithm.joho.info/image-processing/tone-curve/#toc3">https://algorithm.joho.info/image-processing/tone-curve/#toc3</a> (2022/01/04)</p></li>
+<li><p>「Ｃ言語で学ぶ実践画像処理」、井上誠喜ほか、オーム社、1999、p.71</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.convert_histogram_avg_std">
+<span class="sig-name descname"><span class="pre">convert_histogram_avg_std</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">avg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">std</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.convert_histogram_avg_std" title="Link to this definition"></a></dt>
+<dd><p>輝度の平均と標準偏差を指定してヒストグラムを変換する。</p>
+<p><cite>y' = (y - mean(y)) * std / std(y) + avg</cite> の LUT を用いて変換します。
+入力画像の標準偏差が 0 の場合は全画素を <cite>clip(avg, 0, 255)</cite> に設定します。
+カラー画像の場合は輝度チャンネル (YUV の Y) のみに適用します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>avg</strong> (<em>float</em><em>, </em><em>optional</em>) -- 変換後の輝度平均。</p></li>
+<li><p><strong>std</strong> (<em>float</em><em>, </em><em>optional</em>) -- 変換後の輝度標準偏差。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>変換後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://lp-tech.net/articles/nCvfb">https://lp-tech.net/articles/nCvfb</a> (2022/01/04)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.cvtColor">
+<span class="sig-name descname"><span class="pre">cvtColor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.cvtColor" title="Link to this definition"></a></dt>
+<dd><p>カラー画像から指定色空間の単一チャンネルを抽出する。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>code</strong> (<em>str</em>) -- 色空間とチャンネルの指定文字列（例: <cite>'H(HSV)'</cite>, <cite>'Y(YUV)'</cite>, <cite>'R(BGR)'</cite>）。
+有効な値は <cite>_COLOR_CHANNELS</cite> のキーを参照。</p>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>抽出した単一チャンネル画像オブジェクト（<cite>kind=code</cite>）。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- カラー画像以外の場合、または無効な <cite>code</cite> が指定された場合。</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.cvtColor</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.detailEnhance">
+<span class="sig-name descname"><span class="pre">detailEnhance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.15</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.detailEnhance" title="Link to this definition"></a></dt>
+<dd><p>細部強調フィルタを適用する。</p>
+<p>カラー画像以外は内部で 3 チャンネル化して処理し、元の種別に戻します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma_s</strong> (<em>float</em><em>, </em><em>optional</em>) -- 近接領域のサイズ（0〜200）。</p></li>
+<li><p><strong>sigma_r</strong> (<em>float</em><em>, </em><em>optional</em>) -- 色空間の平滑化度合い（0〜1）。大きいほど同一色領域が広がります。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>フィルタ適用後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://qiita.com/shoku-pan/items/454855a8340962eaa05e#%E6%B3%A8%E9%87%88">https://qiita.com/shoku-pan/items/454855a8340962eaa05e#%E6%B3%A8%E9%87%88</a> (2022/05/16)
+- OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.detailEnhance</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.dft">
+<span class="sig-name descname"><span class="pre">dft</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.dft" title="Link to this definition"></a></dt>
+<dd><p>2 次元離散フーリエ変換 (DFT) を実行し、パワースペクトル画像を返す。</p>
+<p>カラー画像の場合は内部でグレースケール変換します。
+<cite>log1p</cite> により <cite>log(0)</cite> を防ぎ、min-max 正規化して 8-bit 画像に変換します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">戻り値<span class="colon">:</span></dt>
+<dd class="field-odd"><p><dl class="simple">
+<dt>正規化されたパワースペクトル画像オブジェクト（<cite>kind='fft'</cite>）。</dt><dd><p>戻り値の <cite>_fft_complex</cite> 属性にシフト済み複素数データが格納されます。</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-even">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_transforms/py_fourier_transform/py_fourier_transform.html">http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_transforms/py_fourier_transform/py_fourier_transform.html</a> (2022/02/23)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.dilate">
+<span class="sig-name descname"><span class="pre">dilate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.MORPH_RECT</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.dilate" title="Link to this definition"></a></dt>
+<dd><p>（白い部分の）膨張 (dilation) 処理を行う。</p>
+<p>2 値画像だけでなくグレースケール・カラー画像にも適用できます。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ksize</strong> (<em>int</em><em>, </em><em>optional</em>) -- 構造要素のカーネルサイズ（1 以上の奇数。偶数は +1 補正）。</p></li>
+<li><p><strong>iterations</strong> (<em>int</em><em>, </em><em>optional</em>) -- 反復回数（0 以上）。</p></li>
+<li><p><strong>shape</strong> (<em>int</em><em>, </em><em>optional</em>) -- 構造要素の形状（<cite>cv2.MORPH_RECT</cite>, <cite>cv2.MORPH_ELLIPSE</cite>, <cite>cv2.MORPH_CROSS</cite>）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>膨張後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- <cite>iterations</cite> が負の場合。</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_morphological_ops/py_morphological_ops.html">http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_morphological_ops/py_morphological_ops.html</a> (2022/01/23)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.edgePreservingFilter">
+<span class="sig-name descname"><span class="pre">edgePreservingFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.RECURS_FILTER</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.edgePreservingFilter" title="Link to this definition"></a></dt>
+<dd><p>エッジを保持しつつ平滑化を行うフィルタを適用する。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>flags</strong> (<em>int</em><em>, </em><em>optional</em>) -- フィルタ種別（<cite>cv2.RECURS_FILTER</cite> または <cite>cv2.NORMCONV_FILTER</cite>）。</p></li>
+<li><p><strong>sigma_s</strong> (<em>float</em><em>, </em><em>optional</em>) -- 近接領域のサイズ（0〜200）。</p></li>
+<li><p><strong>sigma_r</strong> (<em>float</em><em>, </em><em>optional</em>) -- 色空間の平滑化度合い（0〜1）。大きいほど同一色領域が広がります。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>フィルタ適用後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://qiita.com/shoku-pan/items/454855a8340962eaa05e#%E6%B3%A8%E9%87%88">https://qiita.com/shoku-pan/items/454855a8340962eaa05e#%E6%B3%A8%E9%87%88</a> (2022/05/16)
+- OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.edgePreservingFilter</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.equalizeHist">
+<span class="sig-name descname"><span class="pre">equalizeHist</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.equalizeHist" title="Link to this definition"></a></dt>
+<dd><p>ヒストグラム平坦化を行う。</p>
+<p>カラー画像の場合は輝度チャンネル (YUV の Y) のみに適用します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">戻り値<span class="colon">:</span></dt>
+<dd class="field-odd"><p>平坦化後の画像オブジェクト。</p>
+</dd>
+<dt class="field-even">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://qiita.com/yoya/items/a11085f90f555b887cf6">https://qiita.com/yoya/items/a11085f90f555b887cf6</a> (2022/01/01)
+- OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.equalizeHist</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.equalize_hist_clahe">
+<span class="sig-name descname"><span class="pre">equalize_hist_clahe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clipLimit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tile</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.equalize_hist_clahe" title="Link to this definition"></a></dt>
+<dd><p>コントラスト制限適応ヒストグラム平坦化 (CLAHE) を行う。</p>
+<p>カラー画像の場合は輝度チャンネル (YUV の Y) のみに適用します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>clipLimit</strong> (<em>float</em><em>, </em><em>optional</em>) -- コントラスト制限の閾値。大きいほどコントラストが強くなります。</p></li>
+<li><p><strong>tile</strong> (<em>int</em><em>, </em><em>optional</em>) -- グリッド分割サイズ（1 以上）。大きいと大局的、小さいと部分的に平坦化します。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>平坦化後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- <cite>tile</cite> が 0 以下の場合。</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://qiita.com/yoya/items/a11085f90f555b887cf6">https://qiita.com/yoya/items/a11085f90f555b887cf6</a> (2022/05/10)</p></li>
+<li><p><a class="reference external" href="https://kp-ft.com/717">https://kp-ft.com/717</a> (2022/05/10)</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.erode">
+<span class="sig-name descname"><span class="pre">erode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.MORPH_RECT</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.erode" title="Link to this definition"></a></dt>
+<dd><p>（白い部分の）収縮 (erosion) 処理を行う。</p>
+<p>2 値画像だけでなくグレースケール・カラー画像にも適用できます。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ksize</strong> (<em>int</em><em>, </em><em>optional</em>) -- 構造要素のカーネルサイズ（1 以上の奇数。偶数は +1 補正）。</p></li>
+<li><p><strong>iterations</strong> (<em>int</em><em>, </em><em>optional</em>) -- 反復回数（0 以上）。</p></li>
+<li><p><strong>shape</strong> (<em>int</em><em>, </em><em>optional</em>) -- 構造要素の形状（<cite>cv2.MORPH_RECT</cite>, <cite>cv2.MORPH_ELLIPSE</cite>, <cite>cv2.MORPH_CROSS</cite>）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>収縮後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- <cite>iterations</cite> が負の場合。</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_morphological_ops/py_morphological_ops.html">http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_morphological_ops/py_morphological_ops.html</a> (2022/01/23)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.expand_histogram">
+<span class="sig-name descname"><span class="pre">expand_histogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min_val</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_val</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.expand_histogram" title="Link to this definition"></a></dt>
+<dd><p>ヒストグラム拡張を行う。</p>
+<p>輝度範囲 <cite>[min_val, max_val]</cite> を <cite>[0, 255]</cite> に線形変換します。
+カラー画像の場合は輝度チャンネル (YUV の Y) のみに適用します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>min_val</strong> (<em>float</em>) -- 拡張前の輝度下限。</p></li>
+<li><p><strong>max_val</strong> (<em>float</em>) -- 拡張前の輝度上限。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>変換後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- <cite>max_val == min_val</cite> の場合。</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://algorithm.joho.info/image-processing/tone-curve/#toc5">https://algorithm.joho.info/image-processing/tone-curve/#toc5</a> (2022/01/04)</p></li>
+<li><p><a class="reference external" href="https://codezine.jp/article/detail/214">https://codezine.jp/article/detail/214</a> (2022/01/04)</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.fastNlMeansDenoising">
+<span class="sig-name descname"><span class="pre">fastNlMeansDenoising</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hColor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">templateWindowSize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">7</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">searchWindowSize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">21</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.fastNlMeansDenoising" title="Link to this definition"></a></dt>
+<dd><p>ノンローカルミーンフィルタ (Non-Local Means Filter) によるノイズ除去を行う。</p>
+<p>カラー画像では <cite>cv2.fastNlMeansDenoisingColored()</cite>、それ以外では
+<cite>cv2.fastNlMeansDenoising()</cite> を使用します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h</strong> (<em>float</em><em>, </em><em>optional</em>) -- 輝度成分のノイズ除去強度。</p></li>
+<li><p><strong>hColor</strong> (<em>float</em><em>, </em><em>optional</em>) -- 色成分のノイズ除去強度（カラー画像のみ有効）。</p></li>
+<li><p><strong>templateWindowSize</strong> (<em>int</em><em>, </em><em>optional</em>) -- 重み計算に用いるテンプレートパッチサイズ（奇数。偶数は +1 補正）。</p></li>
+<li><p><strong>searchWindowSize</strong> (<em>int</em><em>, </em><em>optional</em>) -- 平均計算に用いる探索ウィンドウサイズ（奇数。偶数は +1 補正）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>ノイズ除去後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.fastNlMeansDenoising</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.filter2D">
+<span class="sig-name descname"><span class="pre">filter2D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kernel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'-'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.filter2D" title="Link to this definition"></a></dt>
+<dd><p>空間フィルタ処理を行う。</p>
+<p>すべてのチャンネルに同じ畳み込みカーネルを適用します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>kernel</strong> (<em>numpy.ndarray</em>) -- 畳み込み演算のカーネル。</p></li>
+<li><p><strong>offset</strong> (<em>float</em>) -- 畳み込み演算後に加算する値 (<cite>delta</cite>)。</p></li>
+<li><p><strong>comment</strong> (<em>str</em><em>, </em><em>optional</em>) -- 処理履歴に記録するコメント。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>フィルタ適用後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://pystyle.info/opencv-filtering/">https://pystyle.info/opencv-filtering/</a> (2022/01/06)
+- OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.filter2D</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.findContours">
+<span class="sig-name descname"><span class="pre">findContours</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.RETR_TREE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.CHAIN_APPROX_SIMPLE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pcolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(255,</span> <span class="pre">255,</span> <span class="pre">255)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thickness</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.findContours" title="Link to this definition"></a></dt>
+<dd><p>2 値画像から輪郭線を抽出し、黒背景画像に描画して返す。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mode</strong> (<em>int</em><em>, </em><em>optional</em>) -- 輪郭抽出モード（例: <cite>cv2.RETR_TREE</cite>, <cite>cv2.RETR_EXTERNAL</cite>）。</p></li>
+<li><p><strong>method</strong> (<em>int</em><em>, </em><em>optional</em>) -- 輪郭近似手法（例: <cite>cv2.CHAIN_APPROX_SIMPLE</cite>）。</p></li>
+<li><p><strong>minsize</strong> (<em>int</em><em>, </em><em>optional</em>) -- <div class="line-block">
+<div class="line">・保持対象とする最小輪郭面積（これ以上のみ採用）。</div>
+</div>
+</p></li>
+<li><p><strong>pcolor</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>, </em><em>int</em><em>]</em><em>, </em><em>optional</em>) -- 輪郭の| 色 (B, G, R)。</p></li>
+<li><p><strong>thickness</strong> (<em>int</em><em>, </em><em>optional</em>) -- 輪郭線の太さ。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>輪郭を| したカラー画像（<cite>image</cite>, <cite>kind='color'</cite>）と</dt><dd><p><a href="#id1"><span class="problematic" id="id2">`</span></a>contours`（全輪郭）、<a href="#id3"><span class="problematic" id="id4">`</span></a>select_contours`（面積フィルタ後の輪郭）、<a href="#id5"><span class="problematic" id="id6">`</span></a>hierarchy`（階層構造）。</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="types.html#uopencv.ContoursResult" title="uopencv.ContoursResult">ContoursResult</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://pystyle.info/opencv-find-contours/">https://pystyle.info/opencv-find-contours/</a> (2022/01/26)</p></li>
+<li><p><a class="reference external" href="http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_contours/py_contours_begin/py_contours_begin.html">http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_contours/py_contours_begin/py_contours_begin.html</a> (2022/01/26)</p></li>
+<li><p><a class="reference external" href="https://note.com/npaka/n/naae77d6af87d">https://note.com/npaka/n/naae77d6af87d</a> (2022/01/26)</p></li>
+<li><p>OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.findContours</cite> に合わせています。</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.get3data">
+<span class="sig-name descname"><span class="pre">get3data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.get3data" title="Link to this definition"></a></dt>
+<dd><p>指定座標を中心とした 3x3 近傍のデータを取得する。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) -- 中心 X 座標。</p></li>
+<li><p><strong>y</strong> (<em>int</em>) -- 中心 Y 座標。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>3x3 近傍データ。2 次元画像は <cite>data[y][x]</cite>、</dt><dd><p>3 次元画像は <cite>data[y][x][B|G|R]</cite> でアクセスできます。</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.get7data">
+<span class="sig-name descname"><span class="pre">get7data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.get7data" title="Link to this definition"></a></dt>
+<dd><p>指定座標を中心とした 7x7 近傍のデータを取得する。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) -- 中心 X 座標。</p></li>
+<li><p><strong>y</strong> (<em>int</em>) -- 中心 Y 座標。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>7x7 近傍データ。2 次元画像は <cite>data[y][x]</cite>、</dt><dd><p>3 次元画像は <cite>data[y][x][B|G|R]</cite> でアクセスできます。</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.get_line_data">
+<span class="sig-name descname"><span class="pre">get_line_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">by</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ey</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.get_line_data" title="Link to this definition"></a></dt>
+<dd><p>2 点間の線分上の画素データと統計量を取得する。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bx</strong> (<em>int</em>) -- 始点 X 座標。</p></li>
+<li><p><strong>by</strong> (<em>int</em>) -- 始点 Y 座標。</p></li>
+<li><p><strong>ex</strong> (<em>int</em>) -- 終点 X 座標。</p></li>
+<li><p><strong>ey</strong> (<em>int</em>) -- 終点 Y 座標。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>サンプリング座標、各チャンネルの画素値配列および統計量。</dt><dd><ul class="simple">
+<li><p>1 チャンネル画像: <cite>value_b</cite>, <cite>stat_b</cite> のみ設定（<cite>*_g</cite>, <cite>*_r</cite> は <cite>None</cite>）</p></li>
+<li><p>FFT 画像: <cite>value_b`（実部）, `value_g`（虚部）を設定（`*_r</cite> は <cite>None</cite>）</p></li>
+<li><p>カラー画像: <cite>value_b</cite>, <cite>value_g</cite>, <cite>value_r</cite> および各統計量を設定</p></li>
+</ul>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="types.html#uopencv.LineDataResult" title="uopencv.LineDataResult">LineDataResult</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- 始点と終点が同じ場合。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.get_neighborhood">
+<span class="sig-name descname"><span class="pre">get_neighborhood</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.get_neighborhood" title="Link to this definition"></a></dt>
+<dd><p>指定座標を中心とした <cite>(2 * radius + 1) x (2 * radius + 1)</cite> 近傍のデータを取得する。</p>
+<p>画像外にはみ出す領域は 0 で埋められます。
+FFT 画像の場合は <cite>_fft_complex</cite> から抽出します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) -- 中心 X 座標。</p></li>
+<li><p><strong>y</strong> (<em>int</em>) -- 中心 Y 座標。</p></li>
+<li><p><strong>radius</strong> (<em>int</em>) -- 近傍半径（0 以上の整数）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>近傍画素データ。2 次元画像は <cite>data[y][x]</cite>、</dt><dd><p>3 次元画像は <cite>data[y][x][ch]</cite> でアクセスできます。</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- <cite>radius</cite> が 0 未満の整数でない場合、または座標が画像範囲外の場合。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.getpixel">
+<span class="sig-name descname"><span class="pre">getpixel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.getpixel" title="Link to this definition"></a></dt>
+<dd><p>指定座標の画素値を取得する。</p>
+<p>FFT 画像 (<cite>_kind == 'fft'</cite>) の場合は複素数データ <cite>_fft_complex[y, x]</cite> を返します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) -- X 座標。</p></li>
+<li><p><strong>y</strong> (<em>int</em>) -- Y 座標。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>指定座標の画素値。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray | numpy.generic</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.grayscale">
+<span class="sig-name descname"><span class="pre">grayscale</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.grayscale" title="Link to this definition"></a></dt>
+<dd><p>グレースケール画像へ変換する。</p>
+<dl class="field-list simple">
+<dt class="field-odd">戻り値<span class="colon">:</span></dt>
+<dd class="field-odd"><p>グレースケール画像オブジェクト（<cite>kind='gray'</cite>）。</p>
+</dd>
+<dt class="field-even">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.idft">
+<span class="sig-name descname"><span class="pre">idft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.idft" title="Link to this definition"></a></dt>
+<dd><p>逆離散フーリエ変換 (IDFT) を行う。</p>
+<p><cite>dft()</cite> が生成した <cite>_fft_complex</cite> に対してオプションの周波数マスクを適用し、
+<cite>np.fft.ifftshift(..., axes=(0, 1))</cite> と <cite>cv2.idft()</cite> で空間領域へ戻します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mask</strong> (<a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV"><em>UOpenCV</em></a><em>, </em><em>optional</em>) -- 周波数マスク画像。2 値画像以外の場合は内部で閾値 128 により 2 値化します。</p>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>復元されたグレースケール画像オブジェクト（<cite>kind='gray'</cite>）。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- FFT 画像でない場合、またはマスク画像のサイズが異なる場合。</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<ul class="simple">
+<li><p><a class="reference external" href="http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_transforms/py_fourier_transform/py_fourier_transform.html">http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_transforms/py_fourier_transform/py_fourier_transform.html</a> (2022/02/23)</p></li>
+<li><p>「実践OpenCV4 for Python」永田雅人、豊沢聡、2021年、(株)カットシステム、p.241</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.imread">
+<span class="sig-name descname"><span class="pre">imread</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.imread" title="Link to this definition"></a></dt>
+<dd><p>画像ファイルを読み込む。</p>
+<p>読み込める形式は OpenCV (<cite>cv2.imdecode</cite>) が対応する形式です。
+<cite>cv2.imread()</cite> は日本語パスに対応していないため、<cite>np.fromfile()</cite> と
+<cite>cv2.imdecode()</cite> を組み合わせて読み込みます。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filename</strong> (<em>str</em>) -- 読み込む画像ファイル名。</p>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>自身のインスタンス（メソッドチェーン用）。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- 指定されたファイルが画像としてデコードできない場合。</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://qiita.com/SKYS/items/cbde3775e2143cad7455">https://qiita.com/SKYS/items/cbde3775e2143cad7455</a> (2022/01/01)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.imshow">
+<span class="sig-name descname"><span class="pre">imshow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">window_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.WINDOW_NORMAL</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.imshow" title="Link to this definition"></a></dt>
+<dd><p>画像をウィンドウに表示する。</p>
+<p>画像が未読み込み（<cite>_bitmap is None</cite>）の場合は何も表示せず <cite>self</cite> を返します。
+日本語のウィンドウ名は文字化けする場合があります。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>window_name</strong> (<em>Any</em><em>, </em><em>optional</em>) -- ウィンドウ識別名。<cite>None</cite> の場合は画像名と最新履歴から生成します。</p></li>
+<li><p><strong>flags</strong> (<em>int</em><em>, </em><em>optional</em>) -- ウィンドウ属性
+（<cite>cv2.WINDOW_NORMAL</cite>: サイズ可変、<cite>cv2.WINDOW_AUTOSIZE</cite>: サイズ固定）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>自身のインスタンス（メソッドチェーン用）。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.imwrite">
+<span class="sig-name descname"><span class="pre">imwrite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.imwrite" title="Link to this definition"></a></dt>
+<dd><p>画像をファイルに保存する。</p>
+<p>出力形式は拡張子から自動判別されます（PNG 形式を推奨）。
+<cite>cv2.imwrite()</cite> は日本語パスで文字化けするため、<cite>cv2.imencode()</cite> を経由して保存します。
+保存後は <cite>_name</cite> を更新し、履歴 <cite>_log</cite> をリセットします。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filename</strong> (<em>str</em>) -- 出力先ファイル名。存在しないディレクトリは作成されません。</p>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>自身のインスタンス（メソッドチェーン用）。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>IOError</strong> -- 拡張子が未指定、またはエンコードに失敗した場合。</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://qiita.com/SKYS/items/cbde3775e2143cad7455">https://qiita.com/SKYS/items/cbde3775e2143cad7455</a> (2022/01/01)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.isolation_point_elimination_black">
+<span class="sig-name descname"><span class="pre">isolation_point_elimination_black</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.isolation_point_elimination_black" title="Link to this definition"></a></dt>
+<dd><p>黒の孤立点を除去する（8 近傍すべてが白の黒画素を白に置換）。</p>
+<dl class="field-list simple">
+<dt class="field-odd">戻り値<span class="colon">:</span></dt>
+<dd class="field-odd"><p>孤立点除去後の 2 値画像オブジェクト（<cite>kind='binary'</cite>）。</p>
+</dd>
+<dt class="field-even">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.isolation_point_elimination_white">
+<span class="sig-name descname"><span class="pre">isolation_point_elimination_white</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.isolation_point_elimination_white" title="Link to this definition"></a></dt>
+<dd><p>白の孤立点を除去する（8 近傍すべてが黒の白画素を黒に置換）。</p>
+<dl class="field-list simple">
+<dt class="field-odd">戻り値<span class="colon">:</span></dt>
+<dd class="field-odd"><p>孤立点除去後の 2 値画像オブジェクト（<cite>kind='binary'</cite>）。</p>
+</dd>
+<dt class="field-even">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://mojitoba.com/2018/10/28/fastest_access_numpy_array/">https://mojitoba.com/2018/10/28/fastest_access_numpy_array/</a> (2022/02/03)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.labeling_overlay">
+<span class="sig-name descname"><span class="pre">labeling_overlay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">minsize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pcolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">255)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.labeling_overlay" title="Link to this definition"></a></dt>
+<dd><p>ラベリング処理を行い、条件を満たす白色領域を外接矩形とラベル番号で囲む。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>minsize</strong> (<em>int</em>) -- 対象とする連結成分の最小面積（ピクセル数、<cite>area &gt;= minsize</cite>）。</p></li>
+<li><p><strong>pcolor</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>, </em><em>int</em><em>]</em><em>, </em><em>optional</em>) -- <div class="line-block">
+<div class="line">色 (B, G, R)。</div>
+</div>
+</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>矩形とラベル番号を| したカラー画像（<cite>image</cite>）とラベリング結果</dt><dd><p>（<cite>num</cite>, <cite>labels</cite>, <cite>selected_stats</cite>, <cite>selected_centroids</cite>）。</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="types.html#uopencv.LabelingResult" title="uopencv.LabelingResult">LabelingResult</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://okkah.hateblo.jp/entry/2018/08/02/163045">https://okkah.hateblo.jp/entry/2018/08/02/163045</a> (2022/01/26)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.labeling_paint">
+<span class="sig-name descname"><span class="pre">labeling_paint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">minsize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pcolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">255)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.labeling_paint" title="Link to this definition"></a></dt>
+<dd><p>ラベリング処理を行い、条件を満たす白色領域を塗りつぶす。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>minsize</strong> (<em>int</em>) -- 対象とする連結成分の最小面積（ピクセル数、<cite>area &gt;= minsize</cite>）。</p></li>
+<li><p><strong>pcolor</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>, </em><em>int</em><em>]</em><em>, </em><em>optional</em>) -- 塗りつぶし色 (B, G, R)。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>塗りつぶし後のカラー画像（<cite>image</cite>）とラベリング結果</dt><dd><p>（<cite>num</cite>, <cite>labels</cite>, <cite>selected_stats</cite>, <cite>selected_centroids</cite>）。</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="types.html#uopencv.LabelingResult" title="uopencv.LabelingResult">LabelingResult</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://qiita.com/spc_ehara/items/72e878fc131b151c01fa">https://qiita.com/spc_ehara/items/72e878fc131b151c01fa</a> (2022/01/24)</p></li>
+<li><p><a class="reference external" href="https://dronebiz.net/tech/opencv/labeling">https://dronebiz.net/tech/opencv/labeling</a> (2022/01/24)</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.lookup_table">
+<span class="sig-name descname"><span class="pre">lookup_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lut</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'-'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.lookup_table" title="Link to this definition"></a></dt>
+<dd><p>ルックアップテーブル処理を全チャンネルに適用する。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lut</strong> (<em>array-like</em>) -- 長さ 256 のルックアップテーブル（内部で <cite>np.uint8</cite> に変換・検証）。</p></li>
+<li><p><strong>comment</strong> (<em>str</em><em>, </em><em>optional</em>) -- 処理履歴に記録するコメント（通常はファイル名）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>変換後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- <cite>lut</cite> の要素数が 256 でない場合。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.lookup_table_brightness">
+<span class="sig-name descname"><span class="pre">lookup_table_brightness</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lut</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'-'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.lookup_table_brightness" title="Link to this definition"></a></dt>
+<dd><p>ルックアップテーブル処理を輝度チャンネルのみに適用する。</p>
+<p>カラー画像の場合は輝度チャンネル (YUV の Y) のみに適用します。
+カラー画像以外は <cite>lookup_table()</cite> と同じ結果になります。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lut</strong> (<em>array-like</em>) -- 長さ 256 のルックアップテーブル（内部で <cite>np.uint8</cite> に変換・検証）。</p></li>
+<li><p><strong>comment</strong> (<em>str</em><em>, </em><em>optional</em>) -- 処理履歴に記録するコメント（通常はファイル名）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>変換後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- <cite>lut</cite> の要素数が 256 でない場合。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.medianBlur">
+<span class="sig-name descname"><span class="pre">medianBlur</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.medianBlur" title="Link to this definition"></a></dt>
+<dd><p>メディアンフィルタを適用する。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ksize</strong> (<em>int</em><em>, </em><em>optional</em>) -- カーネルサイズ（1 以上の奇数。偶数は +1 補正）。</p>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>フィルタ適用後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.medianBlur</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.monotone">
+<span class="sig-name descname"><span class="pre">monotone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">g</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.monotone" title="Link to this definition"></a></dt>
+<dd><p>モノトーン変換を行う。</p>
+<p>輝度を保ったまま、指定した BGR 色から算出した色相 (H) と彩度 (S) を適用します。
+OpenCV の HSV 表現では H は 0〜180（角度の 1/2）、S と V は 0〜255 です。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>b</strong> (<em>int</em>) -- 変換色の B 成分（0〜255）。</p></li>
+<li><p><strong>g</strong> (<em>int</em>) -- 変換色の G 成分（0〜255）。</p></li>
+<li><p><strong>r</strong> (<em>int</em>) -- 変換色の R 成分（0〜255）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>モノトーン化されたカラー画像オブジェクト（<cite>kind='color'</cite>）。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://rikoubou.hatenablog.com/entry/2019/02/21/190310">https://rikoubou.hatenablog.com/entry/2019/02/21/190310</a> (2022/02/22)</p></li>
+<li><p><a class="reference external" href="https://tzmi.hatenablog.com/entry/2020/01/07/230036">https://tzmi.hatenablog.com/entry/2020/01/07/230036</a> (2022/02/22)</p></li>
+<li><p><a class="reference external" href="https://emotionexplorer.blog.fc2.com/blog-entry-84.html">https://emotionexplorer.blog.fc2.com/blog-entry-84.html</a> (2022/02/22)</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.morphologyEx">
+<span class="sig-name descname"><span class="pre">morphologyEx</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">op</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.MORPH_RECT</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.morphologyEx" title="Link to this definition"></a></dt>
+<dd><p>（白い部分の）各種モルフォロジー演算を行う。</p>
+<p>2 値画像だけでなくグレースケール・カラー画像にも適用できます。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>op</strong> (<em>int</em>) -- モルフォロジー演算の種類。
+- <cite>cv2.MORPH_ERODE</cite>: <cite>erode()</cite> と同じ
+- <cite>cv2.MORPH_DILATE</cite>: <cite>dilate()</cite> と同じ
+- <cite>cv2.MORPH_OPEN</cite>: 収縮 → 膨張
+- <cite>cv2.MORPH_CLOSE</cite>: 膨張 → 収縮
+- <cite>cv2.MORPH_GRADIENT</cite>: 膨張画像と収縮画像の差分（境界線抽出）
+- <cite>cv2.MORPH_TOPHAT</cite>: 入力画像とオープニング画像の差分
+- <cite>cv2.MORPH_BLACKHAT</cite>: クロージング画像と入力画像の差分</p></li>
+<li><p><strong>ksize</strong> (<em>int</em><em>, </em><em>optional</em>) -- 構造要素のカーネルサイズ（1 以上の奇数。偶数は +1 補正）。</p></li>
+<li><p><strong>iterations</strong> (<em>int</em><em>, </em><em>optional</em>) -- 反復回数（0 以上）。</p></li>
+<li><p><strong>shape</strong> (<em>int</em><em>, </em><em>optional</em>) -- 構造要素の形状（<cite>cv2.MORPH_RECT</cite>, <cite>cv2.MORPH_ELLIPSE</cite>, <cite>cv2.MORPH_CROSS</cite>）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>演算後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- <cite>iterations</cite> が負の場合。</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_morphological_ops/py_morphological_ops.html">http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_morphological_ops/py_morphological_ops.html</a> (2022/01/23)
+- OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.morphologyEx</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.morphology_gradient">
+<span class="sig-name descname"><span class="pre">morphology_gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dilate_ksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dilate_it</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">erode_ksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">erode_it</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.morphology_gradient" title="Link to this definition"></a></dt>
+<dd><p>モルフォロジー演算を利用したエッジ検出を行う。</p>
+<p><cite>dilate_it</cite> 回膨張した画像から、<cite>erode_it</cite> 回収縮した画像を減算します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dilate_ksize</strong> (<em>int</em><em>, </em><em>optional</em>) -- 膨張 (dilate) のカーネルサイズ。</p></li>
+<li><p><strong>dilate_it</strong> (<em>int</em><em>, </em><em>optional</em>) -- 膨張の繰り返し回数（0 以上）。</p></li>
+<li><p><strong>erode_ksize</strong> (<em>int</em><em>, </em><em>optional</em>) -- 収縮 (erode) のカーネルサイズ。</p></li>
+<li><p><strong>erode_it</strong> (<em>int</em><em>, </em><em>optional</em>) -- 収縮の繰り返し回数（0 以上）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>差分画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- <cite>dilate_it</cite> または <cite>erode_it</cite> が負の場合。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.normalize">
+<span class="sig-name descname"><span class="pre">normalize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">255</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.NORM_MINMAX</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.normalize" title="Link to this definition"></a></dt>
+<dd><p>ヒストグラム正規化を行う。</p>
+<p>カラー画像の場合は輝度チャンネル (YUV の Y) のみに適用します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>alpha</strong> (<em>float</em><em>, </em><em>optional</em>) -- <cite>cv2.NORM_MINMAX</cite> では範囲の下界、
+<cite>cv2.NORM_INF</cite> / <cite>cv2.NORM_L1</cite> / <cite>cv2.NORM_L2</cite> では正規化ノルム値。</p></li>
+<li><p><strong>beta</strong> (<em>float</em><em>, </em><em>optional</em>) -- <cite>cv2.NORM_MINMAX</cite> では範囲の上界（その他のモードでは未使用）。</p></li>
+<li><p><strong>norm_type</strong> (<em>int</em><em>, </em><em>optional</em>) -- 正規化方式（デフォルト: <cite>cv2.NORM_MINMAX</cite>）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>正規化後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<ul class="simple">
+<li><p><a class="reference external" href="http://opencv.jp/opencv-2svn/cpp/operations_on_arrays.html#cv-normalize">http://opencv.jp/opencv-2svn/cpp/operations_on_arrays.html#cv-normalize</a> (2022/01/02)</p></li>
+<li><p><a class="reference external" href="https://www.codetd.com/ja/article/7031167">https://www.codetd.com/ja/article/7031167</a> (2022/01/02)</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.oilPainting">
+<span class="sig-name descname"><span class="pre">oilPainting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dynRatio</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.oilPainting" title="Link to this definition"></a></dt>
+<dd><p>油絵風の画像に変換する。</p>
+<p>利用には <cite>opencv-contrib-python`（`cv2.xphoto</cite>）が必要です。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>size</strong> (<em>int</em><em>, </em><em>optional</em>) -- 近接領域のサイズ（1 以上）。</p></li>
+<li><p><strong>dynRatio</strong> (<em>int</em><em>, </em><em>optional</em>) -- 画像の滑らかさ（1 以上）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>変換後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ImportError</strong> -- <cite>cv2.xphoto</cite> が利用できない場合。</p></li>
+<li><p><strong>ValueError</strong> -- <cite>size</cite> または <cite>dynRatio</cite> が 0 以下の場合。</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.xphoto.oilPainting</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.operation">
+<span class="sig-name descname"><span class="pre">operation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">op</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.operation" title="Link to this definition"></a></dt>
+<dd><p>2 つの画像に対して指定した二項演算を実行する。</p>
+<p>1 チャンネル画像は内部で BGR 3 チャンネルに変換してから演算します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>src2</strong> (<a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV"><em>UOpenCV</em></a>) -- 演算対象の画像（同じサイズ）。</p></li>
+<li><p><strong>op</strong> (<em>str</em>) -- 演算子名（<cite>'ADD'</cite>, <cite>'SUB'</cite>, <cite>'MUL'</cite>, <cite>'DIV'</cite>, <cite>'ABS'</cite>,
+<cite>'MAX'</cite>, <cite>'MIN'</cite>, <cite>'AND'</cite>, <cite>'OR'</cite>, <cite>'XOR'</cite>）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>演算後のカラー画像オブジェクト（<cite>kind='color'</cite>）。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- 未定義の <cite>op</cite> が指定された場合、または画像サイズが異なる場合。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.pencilSketch">
+<span class="sig-name descname"><span class="pre">pencilSketch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.07</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shade_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.pencilSketch" title="Link to this definition"></a></dt>
+<dd><p>鉛筆画風の画像に変換する。</p>
+<p>カラー画像の場合はカラー鉛筆画風、それ以外の場合はグレースケールの鉛筆画風を返します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma_s</strong> (<em>float</em><em>, </em><em>optional</em>) -- 近接領域のサイズ（0〜200）。</p></li>
+<li><p><strong>sigma_r</strong> (<em>float</em><em>, </em><em>optional</em>) -- 色空間の平滑化度合い（0〜1）。大きいほど同一色領域が広がります。</p></li>
+<li><p><strong>shade_factor</strong> (<em>float</em><em>, </em><em>optional</em>) -- 明るさ調整パラメータ（0〜0.1）。小さいほど暗くなります。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>変換後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://qiita.com/shoku-pan/items/454855a8340962eaa05e#%E6%B3%A8%E9%87%88">https://qiita.com/shoku-pan/items/454855a8340962eaa05e#%E6%B3%A8%E9%87%88</a> (2022/05/16)
+- OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.pencilSketch</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.posterization">
+<span class="sig-name descname"><span class="pre">posterization</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.posterization" title="Link to this definition"></a></dt>
+<dd><p>ポスタリゼーション（減色）を行う。</p>
+<p>全チャンネルの階調数を <cite>n</cite> に減色します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>n</strong> (<em>int</em><em>, </em><em>optional</em>) -- 減色後の階調数（2〜256 の整数）。</p>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>減色後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- <cite>n</cite> が 2〜256 の整数でない場合。</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://qiita.com/ZESSU/items/01b5cefbef7112722f45">https://qiita.com/ZESSU/items/01b5cefbef7112722f45</a> (2022/04/21)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.projection_distribution_h">
+<span class="sig-name descname"><span class="pre">projection_distribution_h</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ey</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.projection_distribution_h" title="Link to this definition"></a></dt>
+<dd><p>水平方向（行ごと）の周辺分布を集計する。</p>
+<p>引数をすべて省略（0 または <cite>None</cite>）した場合は画像全領域を対象にします。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bx</strong> (<em>int</em><em>, </em><em>optional</em>) -- 領域の左上 X 座標。</p></li>
+<li><p><strong>by</strong> (<em>int</em><em>, </em><em>optional</em>) -- 領域の左上 Y 座標。</p></li>
+<li><p><strong>ex</strong> (<em>int</em><em>, </em><em>optional</em>) -- 領域の右下 X 座標（排他的）。</p></li>
+<li><p><strong>ey</strong> (<em>int</em><em>, </em><em>optional</em>) -- 領域の右下 Y 座標（排他的）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>水平方向の周辺分布データ（<cite>axis='h'</cite>, <cite>coords</cite> は Y 座標）。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="types.html#uopencv.ProjectionResult" title="uopencv.ProjectionResult">ProjectionResult</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://note.nkmk.me/python-numpy-ndarray-slice/">https://note.nkmk.me/python-numpy-ndarray-slice/</a> (2022/01/01)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.projection_distribution_v">
+<span class="sig-name descname"><span class="pre">projection_distribution_v</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ey</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.projection_distribution_v" title="Link to this definition"></a></dt>
+<dd><p>垂直方向（列ごと）の周辺分布を集計する。</p>
+<p>引数をすべて省略（0 または <cite>None</cite>）した場合は画像全領域を対象にします。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bx</strong> (<em>int</em><em>, </em><em>optional</em>) -- 領域の左上 X 座標。</p></li>
+<li><p><strong>by</strong> (<em>int</em><em>, </em><em>optional</em>) -- 領域の左上 Y 座標。</p></li>
+<li><p><strong>ex</strong> (<em>int</em><em>, </em><em>optional</em>) -- 領域の右下 X 座標（排他的）。</p></li>
+<li><p><strong>ey</strong> (<em>int</em><em>, </em><em>optional</em>) -- 領域の右下 Y 座標（排他的）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>垂直方向の周辺分布データ（<cite>axis='v'</cite>, <cite>coords</cite> は X 座標）。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="types.html#uopencv.ProjectionResult" title="uopencv.ProjectionResult">ProjectionResult</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.read_2d_filter">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">read_2d_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.read_2d_filter" title="Link to this definition"></a></dt>
+<dd><p>TOML ファイルから空間フィルタのデータを読み込む。</p>
+<p>Windows / Linux および日本語ファイルパスに安定対応するため、<cite>pathlib.Path</cite> のバイナリ読込と標準ライブラリ <cite>tomllib</cite> を使用しています。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fname</strong> (<em>str</em><em> | </em><em>os.PathLike</em><em>[</em><em>str</em><em>]</em>) -- TOML ファイルパス。</p>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><cite>multiplier</cite>, <cite>divisor</cite>, <cite>kernel</cite>, <cite>offset</cite>, <cite>name</cite>, <cite>description</cite> を保持するデータオブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="types.html#uopencv.Filter2DData" title="uopencv.Filter2DData">Filter2DData</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> -- TOML のスキーマ・サイズ・データ型・値域が不正な場合。</p></li>
+<li><p><strong>tomllib.TOMLDecodeError</strong> -- TOML 構文が不正な場合（UTF-8 BOM 付きを含む）。</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">サンプル</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">filter_data</span> <span class="o">=</span> <span class="n">UOpenCV</span><span class="o">.</span><span class="n">read_2d_filter</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.read_lookuptable">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">read_lookuptable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.read_lookuptable" title="Link to this definition"></a></dt>
+<dd><p>TOML ファイルからルックアップテーブルを読み込む。</p>
+<p>Windows / Linux および日本語ファイルパスに安定対応するため、<cite>pathlib.Path</cite> のバイナリ読込と標準ライブラリ <cite>tomllib</cite> を使用しています。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fname</strong> (<em>str</em><em> | </em><em>os.PathLike</em><em>[</em><em>str</em><em>]</em>) -- TOML ファイルパス。</p>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><cite>lut`（長さ 256 の `np.uint8</cite> 配列）, <cite>name</cite>, <cite>description</cite> を保持するデータオブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="types.html#uopencv.LookupTableData" title="uopencv.LookupTableData">LookupTableData</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> -- TOML のスキーマ・サイズ・データ型・値域が不正な場合。</p></li>
+<li><p><strong>tomllib.TOMLDecodeError</strong> -- TOML 構文が不正な場合（UTF-8 BOM 付きを含む）。</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">サンプル</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">lut_data</span> <span class="o">=</span> <span class="n">UOpenCV</span><span class="o">.</span><span class="n">read_lookuptable</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.resize">
+<span class="sig-name descname"><span class="pre">resize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interpolation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.INTER_NEAREST</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.resize" title="Link to this definition"></a></dt>
+<dd><p>画像サイズを倍率指定で変更する。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fx</strong> (<em>float</em>) -- X 方向の倍率（正の値。リサイズ後の幅ではありません）。</p></li>
+<li><p><strong>fy</strong> (<em>float</em>) -- Y 方向の倍率（正の値。リサイズ後の高さではありません）。</p></li>
+<li><p><strong>interpolation</strong> (<em>int</em><em>, </em><em>optional</em>) -- 補間方法。
+- <cite>cv2.INTER_NEAREST</cite>: 最近傍補間
+- <cite>cv2.INTER_LINEAR</cite>: バイリニア補間
+- <cite>cv2.INTER_CUBIC</cite>: バイキュービック補間
+- <cite>cv2.INTER_AREA</cite>: ピクセル領域の関係を利用したリサンプリング
+- <cite>cv2.INTER_LANCZOS4</cite>: Lanczos 補間</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>リサイズされた画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- <cite>fx</cite> または <cite>fy</cite> が 0 以下の場合。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.sampling_bgr">
+<span class="sig-name descname"><span class="pre">sampling_bgr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lower</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.sampling_bgr" title="Link to this definition"></a></dt>
+<dd><p>BGR 色空間の範囲指定で領域を抽出する。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lower</strong> (<em>array-like</em>) -- 抽出する色の下限 (B, G, R)（例: <cite>(0, 0, 200)</cite>）。</p></li>
+<li><p><strong>upper</strong> (<em>array-like</em>) -- 抽出する色の上限 (B, G, R)（例: <cite>(50, 50, 255)</cite>）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>抽出結果のカラー画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://rikoubou.hatenablog.com/entry/2019/02/21/190310">https://rikoubou.hatenablog.com/entry/2019/02/21/190310</a> (2022/01/24)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.sampling_hsv">
+<span class="sig-name descname"><span class="pre">sampling_hsv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lower</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.sampling_hsv" title="Link to this definition"></a></dt>
+<dd><p>HSV 色空間の範囲指定で領域を抽出する。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lower</strong> (<em>array-like</em>) -- 抽出する色の下限 (H, S, V)（例: <cite>(30, 153, 255)</cite>）。</p></li>
+<li><p><strong>upper</strong> (<em>array-like</em>) -- 抽出する色の上限 (H, S, V)。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>抽出結果のカラー画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://rikoubou.hatenablog.com/entry/2019/02/21/190310">https://rikoubou.hatenablog.com/entry/2019/02/21/190310</a> (2022/01/24)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.setpixel">
+<span class="sig-name descname"><span class="pre">setpixel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">g</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.setpixel" title="Link to this definition"></a></dt>
+<dd><p>指定座標の画素値を設定する。</p>
+<p>画像種別に応じて以下のように格納します:
+- <cite>fft</cite>: <cite>_fft_complex[y, x] = [b, g]`（実部, 虚部）
+- `color</cite>: <cite>_bitmap[y, x] = [b, g, r]</cite>
+- その他（1 チャンネル画像）: <cite>_bitmap[y, x] = b</cite></p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) -- X 座標。</p></li>
+<li><p><strong>y</strong> (<em>int</em>) -- Y 座標。</p></li>
+<li><p><strong>b</strong> (<em>float</em>) -- B チャンネル値、単チャンネル画素値、または FFT の実部。</p></li>
+<li><p><strong>g</strong> (<em>float</em><em>, </em><em>optional</em>) -- G チャンネル値、または FFT の虚部。</p></li>
+<li><p><strong>r</strong> (<em>float</em><em>, </em><em>optional</em>) -- R チャンネル値。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.shading_black">
+<span class="sig-name descname"><span class="pre">shading_black</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">black_reference</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.shading_black" title="Link to this definition"></a></dt>
+<dd><p>黒基準画像を用いたシェーディング補正を行う。</p>
+<p><cite>処理後画像 = 処理前画像 - 黒基準画像 + offset</cite> を計算します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>black_reference</strong> (<a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV"><em>UOpenCV</em></a>) -- 黒基準画像（同じサイズ・チャンネル数）。</p></li>
+<li><p><strong>offset</strong> (<em>float</em><em>, </em><em>optional</em>) -- 加算するオフセット値。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>補正後のカラー画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://emotionexplorer.blog.fc2.com/blog-entry-158.html">https://emotionexplorer.blog.fc2.com/blog-entry-158.html</a> (2022/01/27)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.shading_blackhat">
+<span class="sig-name descname"><span class="pre">shading_blackhat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.shading_blackhat" title="Link to this definition"></a></dt>
+<dd><p>モルフォロジー演算 (BLACKHAT) を用いたシェーディング補正を行う。</p>
+<p>BLACKHAT 演算の結果をネガポジ反転して返します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ksize</strong> (<em>int</em><em>, </em><em>optional</em>) -- 構造要素のカーネルサイズ（1 以上の奇数。偶数は +1 補正）。</p>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>補正後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://kakasi.hatenablog.com/entry/2020/03/02/151053">https://kakasi.hatenablog.com/entry/2020/03/02/151053</a> (2022/01/28)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.shading_unevenness">
+<span class="sig-name descname"><span class="pre">shading_unevenness</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">31</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.shading_unevenness" title="Link to this definition"></a></dt>
+<dd><p>凹凸係数によるシェーディング補正を行う。</p>
+<p>平均化フィルタ画像で元画像を除算し、255 倍してクリップします。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ksize</strong> (<em>int</em><em>, </em><em>optional</em>) -- 平滑化カーネルサイズ（1 以上の奇数。偶数は +1 補正）。</p>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>補正後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://kakasi.hatenablog.com/entry/2020/03/02/151053">https://kakasi.hatenablog.com/entry/2020/03/02/151053</a> (2022/05/10)</p></li>
+<li><p><a class="reference external" href="https://www.jstage.jst.go.jp/article/iieej/36/3/36_3_204/_article/-char/ja/">https://www.jstage.jst.go.jp/article/iieej/36/3/36_3_204/_article/-char/ja/</a> (2022/05/10)</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.shading_white_black">
+<span class="sig-name descname"><span class="pre">shading_white_black</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">white_reference</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">black_reference</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">255.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.shading_white_black" title="Link to this definition"></a></dt>
+<dd><p>白・黒基準画像を用いたシェーディング補正を行う。</p>
+<p><cite>処理後画像 = (処理前画像 - 黒基準画像) / (白基準画像 - 黒基準画像) * multi</cite> を計算します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>white_reference</strong> (<a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV"><em>UOpenCV</em></a>) -- 白基準画像（同じサイズ・チャンネル数）。</p></li>
+<li><p><strong>black_reference</strong> (<a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV"><em>UOpenCV</em></a>) -- 黒基準画像（同じサイズ・チャンネル数）。</p></li>
+<li><p><strong>multi</strong> (<em>float</em><em>, </em><em>optional</em>) -- 倍率。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>補正後のカラー画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- 白基準画像と黒基準画像で同じ輝度のピクセルが存在する場合。</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>「画像処理応用技術」、田中弘、工業調査会、1989、p.110</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.stretch_histogram">
+<span class="sig-name descname"><span class="pre">stretch_histogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">255.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.stretch_histogram" title="Link to this definition"></a></dt>
+<dd><p>ヒストグラム伸張を行う。</p>
+<p><cite>grad = (max2 - min2) / (max1 - min1)</cite>、<cite>y' = grad * (y - min1) + min2</cite> の
+LUT を用いて変換します。カラー画像の場合は輝度チャンネル (YUV の Y) のみに適用します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>min1</strong> (<em>float</em>) -- 変換前の輝度下限。</p></li>
+<li><p><strong>max1</strong> (<em>float</em>) -- 変換前の輝度上限。</p></li>
+<li><p><strong>min2</strong> (<em>float</em><em>, </em><em>optional</em>) -- 変換後の輝度下限。</p></li>
+<li><p><strong>max2</strong> (<em>float</em><em>, </em><em>optional</em>) -- 変換後の輝度上限。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>変換後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- <cite>max1 == min1</cite> の場合。</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>「デジタル画像処理入門」、酒井幸一、コロナ社、1997、p.17</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.stylization">
+<span class="sig-name descname"><span class="pre">stylization</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.stylization" title="Link to this definition"></a></dt>
+<dd><p>水彩画風の画像に変換する。</p>
+<p>カラー画像以外は内部で 3 チャンネル化して処理し、元の種別に戻します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sigma_s</strong> (<em>float</em><em>, </em><em>optional</em>) -- 近接領域のサイズ（0〜200）。</p></li>
+<li><p><strong>sigma_r</strong> (<em>float</em><em>, </em><em>optional</em>) -- 色空間の平滑化度合い（0〜1）。大きいほど同一色領域が広がります。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>変換後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://qiita.com/shoku-pan/items/454855a8340962eaa05e#%E6%B3%A8%E9%87%88">https://qiita.com/shoku-pan/items/454855a8340962eaa05e#%E6%B3%A8%E9%87%88</a> (2022/05/16)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.thinning">
+<span class="sig-name descname"><span class="pre">thinning</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">thinningType</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.thinning" title="Link to this definition"></a></dt>
+<dd><p>2 値画像の白色領域を細線化（スケルトン化）する。</p>
+<p>利用には <cite>opencv-contrib-python`（`cv2.ximgproc</cite>）が必要です。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>thinningType</strong> (<em>int</em><em>, </em><em>optional</em>) -- 細線化手法
+（<cite>cv2.ximgproc.THINNING_ZHANGSUEN</cite> または <cite>cv2.ximgproc.THINNING_GUOHALL</cite>）。
+<cite>None</cite> の場合は <cite>cv2.ximgproc.THINNING_ZHANGSUEN</cite> を使用します。</p>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>細線化後の 2 値画像オブジェクト（<cite>kind='binary'</cite>）。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+<dt class="field-even">例外<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ImportError</strong> -- <cite>cv2.ximgproc</cite> が利用できない場合。</p></li>
+<li><p><strong>ValueError</strong> -- 2 値画像でない場合。</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://emotionexplorer.blog.fc2.com/blog-entry-200.html">https://emotionexplorer.blog.fc2.com/blog-entry-200.html</a> (2022/01/27)</p></li>
+<li><p><a class="reference external" href="https://techacademy.jp/magazine/51404">https://techacademy.jp/magazine/51404</a> (2022/01/27)</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.threshold">
+<span class="sig-name descname"><span class="pre">threshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">thresh</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thresh_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.THRESH_BINARY</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.threshold" title="Link to this definition"></a></dt>
+<dd><p>大域的 2 値化を行う。</p>
+<p>カラー画像の場合は内部でグレースケール変換してから 2 値化します。
+1 チャンネル画像の場合はそのまま 2 値化します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>thresh</strong> (<em>int</em><em>, </em><em>optional</em>) -- 閾値。<cite>cv2.THRESH_OTSU</cite> や <cite>cv2.THRESH_TRIANGLE</cite> 指定時は無視されます。</p></li>
+<li><p><strong>thresh_type</strong> (<em>int</em><em>, </em><em>optional</em>) -- 2 値化手法。
+- <cite>cv2.THRESH_BINARY</cite>: <cite>thresh</cite> 以下を 0、それ以外を 255 に変換
+- <cite>cv2.THRESH_OTSU</cite>: 大津の手法で閾値を自動決定
+- <cite>cv2.THRESH_TRIANGLE</cite>: トライアングルアルゴリズムで閾値を自動決定</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>2 値化画像オブジェクト（<cite>image</cite>, <cite>kind='binary'</cite>）と</dt><dd><p>実際に使用された閾値（<cite>threshold_value</cite>）。</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="types.html#uopencv.ThresholdResult" title="uopencv.ThresholdResult">ThresholdResult</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://pystyle.info/opencv-image-binarization/">https://pystyle.info/opencv-image-binarization/</a> (2022/01/10)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.unsharp">
+<span class="sig-name descname"><span class="pre">unsharp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">7</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigmaX</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.unsharp" title="Link to this definition"></a></dt>
+<dd><p>アンシャープフィルタ（エッジを残した鮮鋭化）を適用する。</p>
+<p>元画像からガウシアン平滑化画像を差し引き、定数 <cite>k</cite> 倍して元画像に加算します。</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ksize</strong> (<em>int</em><em>, </em><em>optional</em>) -- ガウシアンフィルタのカーネルサイズ（1 以上の奇数。偶数は +1 補正）。</p></li>
+<li><p><strong>sigmaX</strong> (<em>float</em><em>, </em><em>optional</em>) -- ガウシアンフィルタの標準偏差。</p></li>
+<li><p><strong>k</strong> (<em>float</em><em>, </em><em>optional</em>) -- 差分画像の強調倍率。</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>鮮鋭化後の画像オブジェクト。</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference external" href="https://qiita.com/tanaka_benkyo/items/2b4460f1cc0ed6a685eb">https://qiita.com/tanaka_benkyo/items/2b4460f1cc0ed6a685eb</a> (2022/02/23)</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="uopencv.UOpenCV.waitKey">
+<span class="sig-name descname"><span class="pre">waitKey</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.waitKey" title="Link to this definition"></a></dt>
+<dd><p>キー入力を待機し、入力後にすべてのウィンドウを閉じる。</p>
+<dl class="field-list simple">
+<dt class="field-odd">戻り値<span class="colon">:</span></dt>
+<dd class="field-odd"><p>自身のインスタンス（メソッドチェーン用）。</p>
+</dd>
+<dt class="field-even">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#uopencv.UOpenCV" title="uopencv.UOpenCV">UOpenCV</a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>OpenCV 互換のため、メソッド名は OpenCV の関数名 <cite>cv2.waitKey</cite> に合わせています。</p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="UOpenCV API 仕様書" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="types.html" class="btn btn-neutral float-right" title="データクラス（設定・処理結果）" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, Y.ENDOU.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

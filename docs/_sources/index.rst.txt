@@ -1,0 +1,20 @@
+UOpenCV API 仕様書
+====================
+
+**UOpenCV** は OpenCV (`opencv-contrib-python`) をラップした画像処理パッケージです。
+
+本仕様書は `uopencv` パッケージの公開クラス・メソッド・データクラスを対象に自動生成しています。
+
+.. toctree::
+   :maxdepth: 2
+   :caption: API リファレンス
+
+   api/uopencv
+   api/types
+
+索引
+====
+
+* :ref:`genindex`
+* :ref:`modindex`
+* :ref:`search`

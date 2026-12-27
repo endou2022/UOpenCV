@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UOpenCV 関数・プロパティー一覧表</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --code-bg: #f1f5f9;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --start-bg: #dbeafe;
+      --start-text: #1e40af;
+      --partial-bg: #fef3c7;
+      --partial-text: #92400e;
+      --ng-bg: #f1f5f9;
+      --ng-text: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      margin: 0.25rem 0 1rem;
+      color: var(--muted);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .toc-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.75rem;
+    }
+
+    .toc a {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .toc a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      margin: 0 0 0.9rem;
+      font-size: 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--code-bg);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--muted);
+      background: #f8fafc;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.86em;
+      background: var(--code-bg);
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    .kind-tag {
+      display: inline-block;
+      margin-left: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 0.05rem 0.35rem;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .badge-start {
+      background: var(--start-bg);
+      color: var(--start-text);
+    }
+
+    .badge-partial {
+      background: var(--partial-bg);
+      color: var(--partial-text);
+    }
+
+    .badge-ng {
+      background: var(--ng-bg);
+      color: var(--ng-text);
+    }
+
+    .col-name { width: 28%; }
+    .col-desc { width: 39%; }
+    .col-ret { width: 19%; }
+    .col-chain { width: 14%; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>UOpenCV 関数・プロパティー一覧表</h1>
+      <p><code>UOpenCV</code> クラスで外部から利用できる公開プロパティー（9件）および公開メソッド（77件）を用途別にまとめた一覧です。</p>
+      <div class="legend">
+        <span><span class="badge badge-ok">可</span> <code>UOpenCV</code> を返し、そのままメソッドチェーン可能</span>
+        <span><span class="badge badge-start">可（起点）</span> チェーンの先頭として利用可能</span>
+        <span><span class="badge badge-partial">不可（.image で可）</span> 結果オブジェクトの <code>.image</code> 経由で継続可能</span>
+        <span><span class="badge badge-ng">不可</span> 直接のメソッドチェーン不可</span>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="目次">
+      <div class="toc-title">目次</div>
+      <ul>
+        <li><a href="#properties">プロパティー（9）</a></li>
+        <li><a href="#creation">画像生成（2）</a></li>
+        <li><a href="#io">入出力・表示・設定読み込み（6）</a></li>
+        <li><a href="#pixel">画素アクセス・画像計測・サンプリング（11）</a></li>
+        <li><a href="#transform">幾何変換・色変換・2値化・周波数変換（9）</a></li>
+        <li><a href="#shading">シェーディング補正（4）</a></li>
+        <li><a href="#histogram">ヒストグラム変換・階調・LUT 処理（12）</a></li>
+        <li><a href="#filter">空間フィルタ・平滑化・鮮鋭化・微分（11）</a></li>
+        <li><a href="#morphology">モルフォロジー処理（3）</a></li>
+        <li><a href="#edge">エッジ・直線・円・輪郭検出（8）</a></li>
+        <li><a href="#binary">2値画像処理・細線化・ラベリング（5）</a></li>
+        <li><a href="#effects">アート効果（4）</a></li>
+        <li><a href="#arithmetic">画像間演算（2）</a></li>
+      </ul>
+    </nav>
+
+    <section id="properties">
+      <h2>プロパティー（画像情報・状態） <span class="count">9 件</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="col-name">名前</th><th class="col-desc">簡単な説明</th><th class="col-ret">戻り値の型</th><th class="col-chain">チェーンメソッド</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>bitmap</code></td><td>OpenCV の画像データ配列を返す</td><td><code>np.ndarray | None</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>name</code></td><td>画像名を返す</td><td><code>str</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>kind</code></td><td>画像種別（<code>'no_data'</code>, <code>'color'</code>, <code>'gray'</code>, <code>'binary'</code>, <code>'fft'</code> など）を返す</td><td><code>str</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>shape</code></td><td>画像データの形状 (<code>shape</code>) を返す（未読み込み時は <code>None</code>）</td><td><code>tuple[int, ...] | None</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>width</code></td><td>画像の幅（ピクセル数）を返す（未読み込み時は <code>0</code>）</td><td><code>int</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>height</code></td><td>画像の高さ（ピクセル数）を返す（未読み込み時は <code>0</code>）</td><td><code>int</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>ndim</code></td><td>画像データ配列の次元数を返す（未読み込み時は <code>0</code>）</td><td><code>int</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>log</code></td><td>これまでの処理履歴リストを返す</td><td><code>list[str]</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>channel</code></td><td>画像のチャンネル数を返す（未読み込み時は <code>0</code>）</td><td><code>int</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="creation">
+      <h2>画像生成 <span class="count">2 件</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="col-name">名前</th><th class="col-desc">簡単な説明</th><th class="col-ret">戻り値の型</th><th class="col-chain">チェーンメソッド</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>from_array</code><span class="kind-tag">classmethod</span></td><td>NumPy 配列からコピーして <code>UOpenCV</code> インスタンスを生成する</td><td><code>UOpenCV</code></td><td><span class="badge badge-start">可（起点）</span></td></tr>
+            <tr><td><code>blank_image</code><span class="kind-tag">staticmethod</span></td><td>高さ・幅・画素値を指定して単色のカラー画像を生成する</td><td><code>UOpenCV</code></td><td><span class="badge badge-start">可（起点）</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="io">
+      <h2>入出力・表示・設定読み込み <span class="count">6 件</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="col-name">名前</th><th class="col-desc">簡単な説明</th><th class="col-ret">戻り値の型</th><th class="col-chain">チェーンメソッド</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>imread</code></td><td>画像ファイルを読み込む（日本語パス対応）</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>imwrite</code></td><td>画像をファイルに保存する（日本語パス対応・履歴をリセット）</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>imshow</code></td><td>画像をウィンドウに表示する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>waitKey</code></td><td>キー入力を待機し、入力後にすべてのウィンドウを閉じる</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>read_lookuptable</code><span class="kind-tag">staticmethod</span></td><td>TOML ファイルからルックアップテーブルを読み込む</td><td><code>LookupTableData</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>read_2d_filter</code><span class="kind-tag">staticmethod</span></td><td>TOML ファイルから空間フィルタのデータを読み込む</td><td><code>Filter2DData</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="pixel">
+      <h2>画素アクセス・画像計測・サンプリング <span class="count">11 件</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="col-name">名前</th><th class="col-desc">簡単な説明</th><th class="col-ret">戻り値の型</th><th class="col-chain">チェーンメソッド</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>getpixel</code></td><td>指定座標の画素値を取得する（FFT 画像は複素数データ）</td><td><code>np.ndarray | np.generic</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>setpixel</code></td><td>指定座標の画素値を設定する</td><td><code>None</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>get_neighborhood</code></td><td>指定座標中心の <code>(2*radius+1) x (2*radius+1)</code> 近傍データを取得する</td><td><code>np.ndarray</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>get3data</code></td><td>指定座標中心の 3x3 近傍データを取得する</td><td><code>np.ndarray</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>get7data</code></td><td>指定座標中心の 7x7 近傍データを取得する</td><td><code>np.ndarray</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>get_line_data</code></td><td>2 点間の線分上の画素データと統計量を取得する</td><td><code>LineDataResult</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>calcHist</code></td><td>指定領域（省略時は全領域）のヒストグラムと統計量を集計する</td><td><code>HistogramResult</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>projection_distribution_h</code></td><td>水平方向（行ごと）の周辺分布を集計する</td><td><code>ProjectionResult</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>projection_distribution_v</code></td><td>垂直方向（列ごと）の周辺分布を集計する</td><td><code>ProjectionResult</code></td><td><span class="badge badge-ng">不可</span></td></tr>
+            <tr><td><code>sampling_bgr</code></td><td>BGR 色空間の範囲指定で領域を抽出する（カラー画像専用）</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>sampling_hsv</code></td><td>HSV 色空間の範囲指定で領域を抽出する（カラー画像専用）</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="transform">
+      <h2>幾何変換・色変換・2値化・周波数変換 <span class="count">9 件</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="col-name">名前</th><th class="col-desc">簡単な説明</th><th class="col-ret">戻り値の型</th><th class="col-chain">チェーンメソッド</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>resize</code></td><td>画像サイズを倍率指定（<code>fx</code>, <code>fy</code>）で変更する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>grayscale</code></td><td>グレースケール画像へ変換する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>monotone</code></td><td>輝度を保ったまま指定 BGR 色のモノトーン画像へ変換する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>applyColorMap</code></td><td>疑似カラー表示に変換する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>cvtColor</code></td><td>カラー画像から指定色空間の単一チャンネルを抽出する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>threshold</code></td><td>大域的 2 値化を行う（使用した閾値も返す）</td><td><code>ThresholdResult</code></td><td><span class="badge badge-partial">不可（.image で可）</span></td></tr>
+            <tr><td><code>adaptiveThreshold</code></td><td>適応的 2 値化を行う</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>dft</code></td><td>2 次元離散フーリエ変換 (DFT) を実行し、パワースペクトル画像を返す</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>idft</code></td><td>逆離散フーリエ変換 (IDFT) で空間領域へ戻す（任意で周波数マスク適用）</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="shading">
+      <h2>シェーディング補正 <span class="count">4 件</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="col-name">名前</th><th class="col-desc">簡単な説明</th><th class="col-ret">戻り値の型</th><th class="col-chain">チェーンメソッド</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>shading_black</code></td><td>黒基準画像を用いたシェーディング補正を行う（カラー画像専用）</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>shading_white_black</code></td><td>白・黒基準画像を用いたシェーディング補正を行う（カラー画像専用）</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>shading_unevenness</code></td><td>凹凸係数（平均化画像での除算）によるシェーディング補正を行う</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>shading_blackhat</code></td><td>モルフォロジー演算 (BLACKHAT) を用いたシェーディング補正を行う</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="histogram">
+      <h2>ヒストグラム変換・階調・LUT 処理 <span class="count">12 件</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="col-name">名前</th><th class="col-desc">簡単な説明</th><th class="col-ret">戻り値の型</th><th class="col-chain">チェーンメソッド</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>equalize_hist_clahe</code></td><td>コントラスト制限適応ヒストグラム平坦化 (CLAHE) を行う</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>equalizeHist</code></td><td>ヒストグラム平坦化を行う（カラーは輝度チャンネルのみ）</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>normalize</code></td><td>ヒストグラム正規化を行う（カラーは輝度チャンネルのみ）</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>expand_histogram</code></td><td>輝度範囲 <code>[min_val, max_val]</code> を <code>[0, 255]</code> に線形拡張する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>stretch_histogram</code></td><td>輝度範囲 <code>[min1, max1]</code> を <code>[min2, max2]</code> に線形伸張する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>bitwise_not_brightness</code></td><td>輝度チャンネルのみを反転する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>bitwise_not</code></td><td>全チャンネルのネガポジ反転を行う</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>convert_histogram_avg_std</code></td><td>輝度の平均と標準偏差を指定してヒストグラムを変換する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>convert_contrast_brightness</code></td><td>輝度チャンネルのコントラストと明るさを変更する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>convertScaleAbs</code></td><td>全チャンネルのコントラストと明るさを変更する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>lookup_table</code></td><td>ルックアップテーブル処理を全チャンネルに適用する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>lookup_table_brightness</code></td><td>ルックアップテーブル処理を輝度チャンネルのみに適用する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="filter">
+      <h2>空間フィルタ・平滑化・鮮鋭化・微分 <span class="count">11 件</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="col-name">名前</th><th class="col-desc">簡単な説明</th><th class="col-ret">戻り値の型</th><th class="col-chain">チェーンメソッド</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>filter2D</code></td><td>任意の畳み込みカーネルで空間フィルタ処理を適用する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>blur</code></td><td>単純平滑化（平均化フィルタ）を行う</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>medianBlur</code></td><td>メディアンフィルタを適用する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>GaussianBlur</code></td><td>ガウシアンフィルタを適用する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>unsharp</code></td><td>アンシャープフィルタ（エッジを残した鮮鋭化）を適用する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>bilateralFilter</code></td><td>バイラテラルフィルタ（エッジ保持平滑化）を適用する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>edgePreservingFilter</code></td><td>エッジを保持しつつ平滑化を行うフィルタを適用する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>detailEnhance</code></td><td>細部強調フィルタを適用する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>fastNlMeansDenoising</code></td><td>ノンローカルミーンフィルタによるノイズ除去を行う</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>Sobel</code></td><td>Sobel フィルタ（1 次微分フィルタ）を適用する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>Laplacian</code></td><td>Laplacian フィルタ（2 次微分フィルタ）を適用する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="morphology">
+      <h2>モルフォロジー処理 <span class="count">3 件</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="col-name">名前</th><th class="col-desc">簡単な説明</th><th class="col-ret">戻り値の型</th><th class="col-chain">チェーンメソッド</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>erode</code></td><td>白い部分の収縮 (erosion) 処理を行う</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>dilate</code></td><td>白い部分の膨張 (dilation) 処理を行う</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>morphologyEx</code></td><td>各種モルフォロジー演算（オープニング、クロージング等）を行う</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="edge">
+      <h2>エッジ・直線・円・輪郭検出 <span class="count">8 件</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="col-name">名前</th><th class="col-desc">簡単な説明</th><th class="col-ret">戻り値の型</th><th class="col-chain">チェーンメソッド</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>morphology_gradient</code></td><td>膨張画像と収縮画像の差分によるエッジ検出を行う</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>Canny</code></td><td>Canny 法によるエッジ検出を行い 2 値画像を返す</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>HoughCircles</code></td><td>ハフ変換で円を検出し、描画画像と円座標を返す</td><td><code>HoughCirclesResult</code></td><td><span class="badge badge-partial">不可（.image で可）</span></td></tr>
+            <tr><td><code>HoughLinesP</code></td><td>確率的ハフ変換で線分を検出し、描画画像と線分座標を返す</td><td><code>LineDetectionResult</code></td><td><span class="badge badge-partial">不可（.image で可）</span></td></tr>
+            <tr><td><code>FastLineDetector</code></td><td>Fast Line Detector による線分検出を行う（<code>opencv-contrib-python</code> 必要）</td><td><code>LineDetectionResult</code></td><td><span class="badge badge-partial">不可（.image で可）</span></td></tr>
+            <tr><td><code>LineSegmentDetector</code></td><td>Line Segment Detector (LSD) による線分検出を行う</td><td><code>LineDetectionResult</code></td><td><span class="badge badge-partial">不可（.image で可）</span></td></tr>
+            <tr><td><code>HoughLines</code></td><td>古典的ハフ変換で直線を検出する（2 値画像専用）</td><td><code>HoughLinesDetectionResult</code></td><td><span class="badge badge-partial">不可（.image で可）</span></td></tr>
+            <tr><td><code>findContours</code></td><td>2 値画像から輪郭線を抽出し、描画画像と輪郭情報を返す</td><td><code>ContoursResult</code></td><td><span class="badge badge-partial">不可（.image で可）</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="binary">
+      <h2>2値画像処理・細線化・ラベリング <span class="count">5 件</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="col-name">名前</th><th class="col-desc">簡単な説明</th><th class="col-ret">戻り値の型</th><th class="col-chain">チェーンメソッド</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>thinning</code></td><td>2 値画像の白色領域を細線化する（<code>opencv-contrib-python</code> 必要）</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>isolation_point_elimination_white</code></td><td>白の孤立点を除去する（2 値画像専用）</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>isolation_point_elimination_black</code></td><td>黒の孤立点を除去する（2 値画像専用）</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>labeling_paint</code></td><td>ラベリング処理を行い、条件を満たす白色領域を塗りつぶす（2 値画像専用）</td><td><code>LabelingResult</code></td><td><span class="badge badge-partial">不可（.image で可）</span></td></tr>
+            <tr><td><code>labeling_overlay</code></td><td>ラベリング処理を行い、外接矩形とラベル番号を描画する（2 値画像専用）</td><td><code>LabelingResult</code></td><td><span class="badge badge-partial">不可（.image で可）</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="effects">
+      <h2>アート効果 <span class="count">4 件</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="col-name">名前</th><th class="col-desc">簡単な説明</th><th class="col-ret">戻り値の型</th><th class="col-chain">チェーンメソッド</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>oilPainting</code></td><td>油絵風の画像に変換する（<code>opencv-contrib-python</code> 必要）</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>stylization</code></td><td>水彩画風の画像に変換する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>pencilSketch</code></td><td>鉛筆画風の画像に変換する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>posterization</code></td><td>ポスタリゼーション（階調数の減色）を行う</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="arithmetic">
+      <h2>画像間演算 <span class="count">2 件</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="col-name">名前</th><th class="col-desc">簡単な説明</th><th class="col-ret">戻り値の型</th><th class="col-chain">チェーンメソッド</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>addWeighted</code></td><td>2 つの画像を重み付き合成する</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+            <tr><td><code>operation</code></td><td>2 つの画像に対して二項演算（<code>ADD</code>, <code>SUB</code>, <code>MUL</code>, <code>DIV</code>, <code>ABS</code>, <code>MAX</code>, <code>MIN</code>, <code>AND</code>, <code>OR</code>, <code>XOR</code>）を行う</td><td><code>UOpenCV</code></td><td><span class="badge badge-ok">可</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      UOpenCV 公開 API 一覧（全 9 プロパティー / 77 メソッド）
+    </footer>
+  </div>
+</body>
+</html>
