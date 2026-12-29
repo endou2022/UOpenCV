@@ -165,7 +165,7 @@ class TransformMixin:
         return ThresholdResult(image=image, threshold_value=float(threshold_value))
 
     def adaptiveThreshold(
-        self, adaptiveMethod: int = cv2.ADAPTIVE_THRESH_MEAN_C, thresholdType: int = cv2.THRESH_BINARY, blockSize: int = 51, C: float = 0
+        self, adaptiveMethod: int = cv2.ADAPTIVE_THRESH_GAUSSIAN_C, thresholdType: int = cv2.THRESH_BINARY, blockSize: int = 11, C: float = 2
     ) -> UOpenCV:
         """適応的 2 値化を行う。
 

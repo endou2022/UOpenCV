@@ -370,7 +370,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="uopencv.UOpenCV.GaussianBlur">
-<span class="sig-name descname"><span class="pre">GaussianBlur</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigmaX</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.GaussianBlur" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">GaussianBlur</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigmaX</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.GaussianBlur" title="Link to this definition"></a></dt>
 <dd><p>ガウシアンフィルタを適用する。</p>
 <dl class="field-list simple">
 <dt class="field-odd">パラメータ<span class="colon">:</span></dt>
@@ -394,7 +394,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="uopencv.UOpenCV.HoughCircles">
-<span class="sig-name descname"><span class="pre">HoughCircles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.HOUGH_GRADIENT</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minDist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minRadius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxRadius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pcolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">255)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.HoughCircles" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">HoughCircles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.HOUGH_GRADIENT</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minDist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minRadius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxRadius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pcolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">255)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.HoughCircles" title="Link to this definition"></a></dt>
 <dd><p>ハフ変換で円を検出し、コピー画像に描画して返す。</p>
 <p>カラー画像の場合は内部でグレースケール変換してから検出します。
 エッジ勾配を利用するため、事前にぼかしておくと検出しやすくなります。</p>
@@ -402,10 +402,11 @@
 <dt class="field-odd">パラメータ<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>method</strong> (<em>int</em><em>, </em><em>optional</em>) -- ハフ変換の手法（<cite>cv2.HOUGH_GRADIENT</cite> または <cite>cv2.HOUGH_GRADIENT_ALT</cite>）。</p></li>
-<li><p><strong>dp</strong> (<em>float</em><em>, </em><em>optional</em>) -- 投票器の解像度（正の値）。</p></li>
+<li><p><strong>dp</strong> (<em>float</em><em>, </em><em>optional</em>) -- 投票器の解像度（正の値）。1〜1.5 小さいほど高精度・低速、大きいほど高速・粗い</p></li>
 <li><p><strong>minDist</strong> (<em>float</em><em>, </em><em>optional</em>) -- 検出される円の中心間の最小距離（正の値）。</p></li>
-<li><p><strong>param1</strong> (<em>float</em><em>, </em><em>optional</em>) -- Canny 法のヒステリシス閾値。</p></li>
-<li><p><strong>param2</strong> (<em>float</em><em>, </em><em>optional</em>) -- 円中心検出の閾値。小さいほど誤検出が増え、大きいほど未検出が増えます。</p></li>
+<li><p><strong>param1</strong> (<em>float</em><em>, </em><em>optional</em>) -- Canny 法のヒステリシス閾値。50〜100</p></li>
+<li><p><strong>param2</strong> (<em>float</em><em>, </em><em>optional</em>) -- 円中心検出の閾値。HOUGH_GRADIENT: 25〜30、HOUGH_GRADIENT_ALT: 0.9 前後
+小さいほど誤検出が増え、大きいほど未検出が増えます。</p></li>
 <li><p><strong>minRadius</strong> (<em>int</em><em>, </em><em>optional</em>) -- 検出する円の半径の下限。</p></li>
 <li><p><strong>maxRadius</strong> (<em>int</em><em>, </em><em>optional</em>) -- 検出する円の半径の上限（0 以下の場合は制限なし）。</p></li>
 <li><p><strong>pcolor</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>, </em><em>int</em><em>]</em><em>, </em><em>optional</em>) -- 抽出した円と中心点の| 色 (B, G, R)。</p></li>
@@ -598,7 +599,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="uopencv.UOpenCV.adaptiveThreshold">
-<span class="sig-name descname"><span class="pre">adaptiveThreshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">adaptiveMethod</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.ADAPTIVE_THRESH_MEAN_C</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thresholdType</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.THRESH_BINARY</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blockSize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">51</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">C</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.adaptiveThreshold" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">adaptiveThreshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">adaptiveMethod</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.ADAPTIVE_THRESH_GAUSSIAN_C</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thresholdType</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.THRESH_BINARY</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blockSize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">11</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">C</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.adaptiveThreshold" title="Link to this definition"></a></dt>
 <dd><p>適応的 2 値化を行う。</p>
 <p>カラー画像の場合は内部でグレースケール変換してから 2 値化します。
 近傍領域ごとに閾値を計算して 2 値化を行います。</p>
@@ -681,7 +682,7 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="uopencv.UOpenCV.bilateralFilter">
-<span class="sig-name descname"><span class="pre">bilateralFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigmaColor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigmaSpace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.bilateralFilter" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">bilateralFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigmaColor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigmaSpace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.bilateralFilter" title="Link to this definition"></a></dt>
 <dd><p>バイラテラルフィルタ（エッジ保持平滑化）を適用する。</p>
 <dl class="field-list simple">
 <dt class="field-odd">パラメータ<span class="colon">:</span></dt>
@@ -1800,7 +1801,7 @@ OpenCV の HSV 表現では H は 0〜180（角度の 1/2）、S と V は 0〜2
 
 <dl class="py method">
 <dt class="sig sig-object py" id="uopencv.UOpenCV.pencilSketch">
-<span class="sig-name descname"><span class="pre">pencilSketch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.07</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shade_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.pencilSketch" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">pencilSketch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.07</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shade_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.pencilSketch" title="Link to this definition"></a></dt>
 <dd><p>鉛筆画風の画像に変換する。</p>
 <p>カラー画像の場合はカラー鉛筆画風、それ以外の場合はグレースケールの鉛筆画風を返します。</p>
 <dl class="field-list simple">
@@ -2191,7 +2192,7 @@ LUT を用いて変換します。カラー画像の場合は輝度チャンネ�
 
 <dl class="py method">
 <dt class="sig sig-object py" id="uopencv.UOpenCV.stylization">
-<span class="sig-name descname"><span class="pre">stylization</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.stylization" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">stylization</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.45</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.stylization" title="Link to this definition"></a></dt>
 <dd><p>水彩画風の画像に変換する。</p>
 <p>カラー画像以外は内部で 3 チャンネル化して処理し、元の種別に戻します。</p>
 <dl class="field-list simple">
@@ -2216,14 +2217,13 @@ LUT を用いて変換します。カラー画像の場合は輝度チャンネ�
 
 <dl class="py method">
 <dt class="sig sig-object py" id="uopencv.UOpenCV.thinning">
-<span class="sig-name descname"><span class="pre">thinning</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">thinningType</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.thinning" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">thinning</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">thinningType</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">cv2.ximgproc.THINNING_ZHANGSUEN</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#uopencv.UOpenCV.thinning" title="Link to this definition"></a></dt>
 <dd><p>2 値画像の白色領域を細線化（スケルトン化）する。</p>
 <p>利用には <cite>opencv-contrib-python`（`cv2.ximgproc</cite>）が必要です。</p>
 <dl class="field-list simple">
 <dt class="field-odd">パラメータ<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>thinningType</strong> (<em>int</em><em>, </em><em>optional</em>) -- 細線化手法
-（<cite>cv2.ximgproc.THINNING_ZHANGSUEN</cite> または <cite>cv2.ximgproc.THINNING_GUOHALL</cite>）。
-<cite>None</cite> の場合は <cite>cv2.ximgproc.THINNING_ZHANGSUEN</cite> を使用します。</p>
+（<cite>cv2.ximgproc.THINNING_ZHANGSUEN</cite> または <cite>cv2.ximgproc.THINNING_GUOHALL</cite>）。</p>
 </dd>
 <dt class="field-even">戻り値<span class="colon">:</span></dt>
 <dd class="field-even"><p>細線化後の 2 値画像オブジェクト（<cite>kind='binary'</cite>）。</p>

@@ -68,7 +68,7 @@ class FilterMixin:
         ksize = self._ensure_odd(ksize, min_value=1)
         return self._derive(cv2.medianBlur(self._bitmap, ksize), f"medianBlur(ksize={ksize})")
 
-    def GaussianBlur(self, ksize: int = 5, sigmaX: float = 3) -> UOpenCV:
+    def GaussianBlur(self, ksize: int = 5, sigmaX: float = 0) -> UOpenCV:
         """ガウシアンフィルタを適用する。
 
         Args:
@@ -113,7 +113,7 @@ class FilterMixin:
             f"unsharp(ksize={ksize}, sigmaX={sigmaX}, k={k})",
         )
 
-    def bilateralFilter(self, d: int = 15, sigmaColor: float = 25, sigmaSpace: float = 25) -> UOpenCV:
+    def bilateralFilter(self, d: int = 9, sigmaColor: float = 15, sigmaSpace: float = 15) -> UOpenCV:
         """バイラテラルフィルタ（エッジ保持平滑化）を適用する。
 
         Args:

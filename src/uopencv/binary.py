@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 class BinaryMixin:
     """細線化・孤立点除去・連結成分ラベリングを提供する Mixin。"""
 
-    def thinning(self, thinningType: int | None = None) -> UOpenCV:
+    def thinning(self, thinningType: int = cv2.ximgproc.THINNING_ZHANGSUEN) -> UOpenCV:
         """2 値画像の白色領域を細線化（スケルトン化）する。
 
         利用には `opencv-contrib-python`（`cv2.ximgproc`）が必要です。
@@ -25,7 +25,6 @@ class BinaryMixin:
         Args:
             thinningType (int, optional): 細線化手法
                 （`cv2.ximgproc.THINNING_ZHANGSUEN` または `cv2.ximgproc.THINNING_GUOHALL`）。
-                `None` の場合は `cv2.ximgproc.THINNING_ZHANGSUEN` を使用します。
 
         Returns:
             UOpenCV: 細線化後の 2 値画像オブジェクト（`kind='binary'`）。
@@ -40,8 +39,6 @@ class BinaryMixin:
         """
         if not hasattr(cv2, "ximgproc"):
             raise ImportError("thinning() には opencv-contrib-python が必要です")
-        if thinningType is None:
-            thinningType = cv2.ximgproc.THINNING_ZHANGSUEN
         self._require_kind("binary")
 
         return self._derive(

@@ -45,7 +45,7 @@ class EffectsMixin:
             f"oilPainting(size={size}, dynRatio={dynRatio})",
         )
 
-    def stylization(self, sigma_s: float = 60, sigma_r: float = 0.5) -> UOpenCV:
+    def stylization(self, sigma_s: float = 60, sigma_r: float = 0.45) -> UOpenCV:
         """水彩画風の画像に変換する。
 
         カラー画像以外は内部で 3 チャンネル化して処理し、元の種別に戻します。
@@ -67,7 +67,7 @@ class EffectsMixin:
         )
         return self._derive(bitmap, f"stylization(sigma_s={sigma_s}, sigma_r={sigma_r})")
 
-    def pencilSketch(self, sigma_s: float = 60, sigma_r: float = 0.07, shade_factor: float = 0.05) -> UOpenCV:
+    def pencilSketch(self, sigma_s: float = 60, sigma_r: float = 0.07, shade_factor: float = 0.1) -> UOpenCV:
         """鉛筆画風の画像に変換する。
 
         カラー画像の場合はカラー鉛筆画風、それ以外の場合はグレースケールの鉛筆画風を返します。

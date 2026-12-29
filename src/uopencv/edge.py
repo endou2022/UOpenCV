@@ -89,7 +89,7 @@ class EdgeDetectionMixin:
         dp: float = 0.8,
         minDist: float = 50,
         param1: float = 100,
-        param2: float = 100,
+        param2: float = 30,
         minRadius: int = 0,
         maxRadius: int = 0,
         pcolor: tuple[int, int, int] = (0, 0, 255),
@@ -101,10 +101,11 @@ class EdgeDetectionMixin:
 
         Args:
             method (int, optional): ハフ変換の手法（`cv2.HOUGH_GRADIENT` または `cv2.HOUGH_GRADIENT_ALT`）。
-            dp (float, optional): 投票器の解像度（正の値）。
+            dp (float, optional): 投票器の解像度（正の値）。1〜1.5 小さいほど高精度・低速、大きいほど高速・粗い
             minDist (float, optional): 検出される円の中心間の最小距離（正の値）。
-            param1 (float, optional): Canny 法のヒステリシス閾値。
-            param2 (float, optional): 円中心検出の閾値。小さいほど誤検出が増え、大きいほど未検出が増えます。
+            param1 (float, optional): Canny 法のヒステリシス閾値。50〜100
+            param2 (float, optional): 円中心検出の閾値。HOUGH_GRADIENT: 25〜30、HOUGH_GRADIENT_ALT: 0.9 前後
+                                      小さいほど誤検出が増え、大きいほど未検出が増えます。
             minRadius (int, optional): 検出する円の半径の下限。
             maxRadius (int, optional): 検出する円の半径の上限（0 以下の場合は制限なし）。
             pcolor (tuple[int, int, int], optional): 抽出した円と中心点の| 色 (B, G, R)。
