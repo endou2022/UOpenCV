@@ -1,7 +1,7 @@
 """UOpenCV 本体クラス。"""
 
 # 画像処理用ビットマップクラス
-# (C)Copyright 2022-2026 Y.Endou All rights reserved
+# (C)Copyright 2004-2026 Y.Endou All rights reserved
 
 from __future__ import annotations
 

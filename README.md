@@ -10,6 +10,7 @@
 - 画像処理ソフトを作るために作ったクラスです。<br>
 画像処理ソフトとは独立していますので、クラスを利用して色々なソフトを作ることができます。
 - ほとんどの関数が画像オブジェクト(UOpenCV)を返しますので、**メソッドチェーン**を作ることができます。<br>
+  <a href="https://github.com/endou2022/UOpenCV/blob/main/functions.md">関数・プロパティー一覧表とメソッドチェーンの可否</a>
 ```python
 UOpenCV('lena.png').imshow("org").grayscale().GaussianBlur(5).Canny(50, 150).imshow("test program").waitKey()
 ```
@@ -63,6 +64,6 @@ result = UOpenCV("lena.png").lookup_table(lut_data.lut, comment=lut_data.name).i
 
 ## ライセンス
 BSD３条項ライセンス　
-[BSD 3-Clause License](LICENSE)
+[BSD 3-Clause License](https://github.com/endou2022/UOpenCV/blob/main/LICENSE)
 
 (C)Copyright 2004-2026 Y.Endou All rights reserved
